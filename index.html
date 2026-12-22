@@ -331,6 +331,9 @@ addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key===
 .works.tall .work{aspect-ratio:4/3}
 @media(min-width:1100px){.works{grid-template-columns:repeat(5,minmax(0,1fr))}.works.tall{grid-template-columns:repeat(6,minmax(0,1fr))}.mats{grid-template-columns:repeat(7,minmax(0,1fr))!important}}
 @media(min-width:700px) and (max-width:1099px){.works.tall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.works.env{grid-template-columns:repeat(6,minmax(0,1fr))!important}.works.env .work{grid-column:span 2}.works.env .work:nth-child(-n+2){grid-column:span 3}
+.works.env .work b{font-size:clamp(20px,1.8vw,28px)}.works.env .work i{font-size:15px}
+@media(max-width:699px){.works.env{grid-template-columns:minmax(0,1fr)!important}.works.env .work,.works.env .work:nth-child(-n+2){grid-column:auto}}
 .mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px;margin-top:18px}
 .mat{display:grid;gap:8px;color:var(--ink);text-decoration:none}
 .mat img{aspect-ratio:1;width:100%;object-fit:cover;border-radius:8px;background:#000;transition:transform .4s}
@@ -377,7 +380,7 @@ addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key===
     </div>
   </a>
   <h3 class="sub3">Environments</h3>
-  <div class="works">
+  <div class="works env">
     <a class="work" href="https://pradeepsinghrathore.artstation.com/projects/0l6dkY"><img src="img/personal/old-bar.jpg" alt="The Old Bar, a wooden roadside bar at night under string lights" loading="lazy"><span><b>The Old Bar</b><i>Blender · Substance ↗</i></span></a>
     <a class="work " href="https://pradeepsinghrathore.artstation.com/projects/YBlBnP"><img src="img/personal/medieval-town.jpg" alt="Medieval Town, sunlit market street" loading="lazy"><span><b>Medieval Town</b><i>Unreal Engine 5 ↗</i></span></a>
     <a class="work " href="https://pradeepsinghrathore.artstation.com/projects/DvWk9G"><img src="img/personal/temple-gate.jpg" alt="Temple Gate rising above jungle ferns" loading="lazy"><span><b>Temple Gate</b><i>Unreal · SpeedTree ↗</i></span></a>
