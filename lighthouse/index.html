@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lighthouse map showcase</title>
+<title>Lighthouse · Pradeep Singh</title>
+<meta name="description" content="Lighthouse, a coastal city map for a mobile PvP shooter by SuperGaming: 45 4K in-engine screenshots by Pradeep Singh.">
+<meta name="theme-color" content="#0d1015">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8643b'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EPS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Barlow:wght@400;500&display=swap">
 <style>
@@ -48,8 +51,8 @@ nav a:hover{color:var(--teal)}
   <div class="wrap">
     <p class="kicker">SuperGaming</p>
     <h1>Lighthouse</h1>
-    <p>A sunny coastal city: hillside favelas, beachfront towers, a harbour and the lighthouse on the point. 45 stills rendered straight from the Unity editor.</p>
-    <div class="tags"><span>Unity 6</span><span>URP</span><span>Bakery lightmaps</span><span>Environment art</span></div>
+    <p>A sun-drenched coastal city built for mobile PvP. Hillside favelas, beachfront towers, a busy harbour and a striped lighthouse on the point give every part of the map its own landmark, sightlines and routes to fight through.</p>
+    <div class="tags"><span>Coastal city</span><span>Mobile PvP</span><span>Unity 6 · URP</span><span>Bakery lightmaps</span></div>
   </div>
 </header>
 
@@ -93,15 +96,16 @@ nav a:hover{color:var(--teal)}
 footer{padding-block:32px;color:var(--dim);font-size:14px}
 </style>
 <section id="details"><div class="wrap">
-  <h2>How it was rendered</h2>
+  <h2>Built for mobile</h2>
+  <p class="sub">A large, varied city that still runs smoothly on phones.</p>
   <div class="facts">
-    <div><b>LOD0</b><p>Every LOD forced to its highest level, with full-resolution textures and long-range shadows.</p></div>
-    <div><b>Baked</b><p>Bakery lightmaps with a dedicated beauty post-process pass: bloom, colour grading and vignette.</p></div>
-    <div><b>45 shots</b><p>Hand-placed cameras covering landmarks, streets, interiors and a full map overview.</p></div>
-    <div><b>4K stills</b><p>3840×2160, supersampled, framed in the official Prime Rush sharing template.</p></div>
+    <div><b>LODs</b><p>Every building has LOD levels, so the skyline stays cheap at distance while streets keep full detail.</p></div>
+    <div><b>Baked light</b><p>Bakery lightmaps give warm, sunny lighting at almost no runtime cost.</p></div>
+    <div><b>Instanced</b><p>Trees and grass are drawn with GPU instancing, so the coast stays green without hurting frame rate.</p></div>
+    <div><b>Landmarks</b><p>Lighthouse, harbour, bridge and towers anchor each zone so players always know where they are.</p></div>
   </div>
 </div></section>
-<footer><div class="wrap">Property of SuperGaming, used with permission. © 2025 SuperGaming.</div></footer>
+<footer><div class="wrap">Screenshots captured in the Unity editor at the highest LODs with a beauty post-process pass. Property of SuperGaming, used with permission.</div></footer>
 
 <style>
 #lb{border:0;padding:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#05070acc;color:var(--ink)}

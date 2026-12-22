@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pradeep Singh portfolio</title>
+<title>Pradeep Singh · Senior 3D Environment Artist</title>
+<meta name="description" content="Portfolio of Pradeep Singh, Senior 3D Artist at SuperGaming: game-ready environments, hard-surface props and materials for mobile PvP maps, plus resume and contact.">
+<meta name="theme-color" content="#0d1015">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pradeep Singh · Senior 3D Environment Artist">
+<meta property="og:description" content="Game environments, hard-surface props and materials. SuperGaming maps, personal work and resume.">
+<meta property="og:image" content="https://pradeepsinghrathore645-beep.github.io/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8643b'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EPS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Barlow:wght@400;500&display=swap">
 <style>
@@ -16,24 +24,28 @@ a{color:var(--teal)}
 img{max-width:100%;display:block}
 .wrap{max-width:1720px;margin-inline:auto;padding-inline:clamp(16px,4vw,56px)}
 a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+html:not(.gh) .gh-only{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body id="top">
+<script>if(location.hostname.endsWith('github.io'))document.documentElement.classList.add('gh')</script>
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
 nav .wrap{display:flex;gap:24px;align-items:center;height:56px}
 nav b{font-family:"Chakra Petch",sans-serif;font-size:18px;margin-right:auto}
 nav a{color:var(--ink);text-decoration:none;font-size:15px}
-nav a:hover{color:var(--teal)}
+nav a:hover,nav a.on{color:var(--teal)}
+nav .links2{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
+@media(max-width:640px){nav b{display:none}nav .wrap{justify-content:center}nav .links2{gap:18px}nav a{font-size:14px;white-space:nowrap}}
 </style>
-<nav><div class="wrap"><b>Pradeep Singh</b><a href="#supergaming">SuperGaming portfolio</a><a href="#personal">Personal</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Pradeep Singh</b><div class="links2"><a href="#supergaming">SuperGaming</a><a href="#personal">Personal</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div></div></nav>
 
 <style>
 .hero{position:relative;min-height:min(62vh,620px);display:grid;align-items:end;background:#1a1410 url(img/fallen-09.jpg) center/cover}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 3%,#0d1015aa 35%,transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 3%,#0d1015aa 35%,transparent 70%),linear-gradient(90deg,#0d1015d9 0%,#0d101599 38%,transparent 70%)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-block:44px}
 .hero h1{font-size:clamp(40px,6.5vw,76px)}
 .hero p{font-size:clamp(17px,2vw,20px);max-width:600px;color:#d7dde3;margin:14px 0 0}
@@ -42,6 +54,10 @@ nav a:hover{color:var(--teal)}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:var(--rust);color:#fff;text-decoration:none;font-weight:500}
 .btn.ghost{background:#0d101599;border:1px solid #ffffff40}
 .btn:hover{filter:brightness(1.1)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:28px;padding-top:20px;border-top:1px solid #ffffff1f;max-width:760px}
+.stats div{display:grid}
+.stats b{font-family:"Chakra Petch",sans-serif;font-size:26px;font-weight:600;line-height:1.1}
+.stats span{font-size:14px;color:var(--dim)}
 .quick{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;margin:16px 0 4px;padding:0}
 .quick a{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:6px 14px;border-radius:6px;background:#0d1015b3;border:1px solid #ffffff26;color:var(--ink);text-decoration:none;font-size:15px;overflow-wrap:anywhere}
 .quick a:hover{border-color:var(--teal)}
@@ -59,7 +75,13 @@ nav a:hover{color:var(--teal)}
       <li><a href="https://pradeepsinghrathore.artstation.com/"><span>ArtStation</span>pradeepsinghrathore</a></li>
     </ul>
     <p>Game-ready buildings, props and materials for large real-time maps, from modeling and baking to engine integration, LODs and lightmaps.</p>
-    <div class="cta"><a class="btn" href="#supergaming">SuperGaming portfolio</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+    <div class="cta"><a class="btn" href="#supergaming">View SuperGaming work</a><a class="btn ghost gh-only" href="Pradeep_Singh_Resume.pdf" download>Download resume (PDF)</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+    <div class="stats">
+      <div><b>4+ years</b><span>in game art</span></div>
+      <div><b>3 maps</b><span>for mobile PvP at SuperGaming</span></div>
+      <div><b>69 shots</b><span>4K, captured in-engine</span></div>
+      <div><b>AAA</b><span>Alan Wake 2 · Flight Simulator</span></div>
+    </div>
   </div>
 </header>
 
@@ -74,6 +96,8 @@ nav a:hover{color:var(--teal)}
 .map .pic{aspect-ratio:16/10;overflow:hidden;background:#1b2029}
 .map .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 a.map:hover .pic img{transform:scale(1.05)}
+.map{border:1px solid #ffffff10;transition:transform .3s,border-color .3s,box-shadow .3s}
+a.map:hover{transform:translateY(-4px);border-color:#c8643b80;box-shadow:0 18px 40px #0008}
 .map .txt{padding:18px 20px 22px;display:grid;gap:6px}
 .map h3{font-size:26px}
 .map p{margin:0;color:var(--dim)}
@@ -165,13 +189,15 @@ a.map:hover .pic img{transform:scale(1.05)}
 .work{position:relative;display:block;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:#1b2029;color:var(--ink);text-decoration:none}
 .work img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .work:hover img{transform:scale(1.05)}
-.work::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0d1015e6,transparent 55%)}
-.work span{position:absolute;left:14px;right:14px;bottom:10px;z-index:1;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.work b{font-family:"Chakra Petch",sans-serif;font-size:20px;font-weight:600}
-.work i{font-style:normal;color:var(--dim);font-size:14px;white-space:nowrap}
+.work::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0d1015f0,transparent 60%)}
+.work span{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;display:grid;gap:2px}
+.work b{font-family:"Chakra Petch",sans-serif;font-size:20px;font-weight:600;line-height:1.15}
+.work i{font-style:normal;color:#b9c2cc;font-size:13px}
 .sub3{font-size:24px;margin:36px 0 0;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
 .sub3 small{font-family:Barlow,sans-serif;font-weight:400;font-size:15px;color:var(--dim)}
 .works.tall .work{aspect-ratio:4/3}
+@media(min-width:1100px){.works{grid-template-columns:repeat(5,minmax(0,1fr))}.works.tall{grid-template-columns:repeat(3,minmax(0,1fr))}.mats{grid-template-columns:repeat(7,minmax(0,1fr))!important}}
+@media(min-width:1800px){.works.tall{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px;margin-top:18px}
 .mat{display:grid;gap:8px;color:var(--ink);text-decoration:none}
 .mat img{aspect-ratio:1;width:100%;object-fit:cover;border-radius:8px;background:#000;transition:transform .4s}
@@ -247,7 +273,7 @@ a.map:hover .pic img{transform:scale(1.05)}
 .edu{display:grid;gap:10px;margin-top:22px}
 </style>
 <section id="resume"><div class="wrap">
-  <h2>Resume</h2>
+  <div class="head"><h2>Resume</h2><a class="btn ghost gh-only" href="Pradeep_Singh_Resume.pdf" download>Download PDF</a></div>
   <p class="lead">3D game artist with professional studio experience creating game-ready environment assets for real-time production. Specializes in hard-surface modeling, buildings and props, PBR texturing, tileable materials, trim sheets and texture atlases.</p>
   <div class="cols">
     <div>
@@ -295,7 +321,12 @@ a.map:hover .pic img{transform:scale(1.05)}
 .contact a:hover{outline:1px solid var(--teal)}
 .contact span{display:block;font-size:14px;color:var(--dim)}
 .contact b{font-weight:500;font-size:17px}
-footer{background:var(--band);padding-block:24px;color:var(--dim);font-size:14px}
+footer{background:var(--band);padding-block:28px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer nav,footer .fl{display:flex;gap:20px;flex-wrap:wrap}
+footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--teal)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
 </style>
 <section id="contact"><div class="wrap">
   <h2>Contact</h2>
@@ -306,6 +337,21 @@ footer{background:var(--band);padding-block:24px;color:var(--dim);font-size:14px
     <a href="https://pradeepsinghrathore.artstation.com"><span>ArtStation</span><b>pradeepsinghrathore.artstation.com</b></a>
   </div>
 </div></section>
-<footer><div class="wrap">© Pradeep Singh. Map renders captured in the Unity editor.</div></footer>
+<footer><div class="wrap"><span>© 2026 Pradeep Singh · Senior 3D Environment Artist</span><div class="fl"><a href="https://pradeepsinghrathore.artstation.com/">ArtStation</a><a href="https://www.linkedin.com/in/pradeep-singh-5b578916b">LinkedIn</a><a href="mailto:pradeepsinghrathoreofficial@gmail.com">Email</a><a href="#top">Back to top ↑</a></div></div></footer>
+<script>
+{
+  // Fade sections in as they scroll into view.
+  const els = document.querySelectorAll('.hl, .maps, .works, .mats, .links, .cols, .credits, .flow, .contact');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+    els.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  }
+  // Highlight the nav link for the section on screen.
+  const links = [...document.querySelectorAll('nav .links2 a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach((a, i) => a.classList.toggle('on', secs[i] === e.target)); }), {rootMargin: '-45% 0px -50% 0px'});
+  secs.forEach(s => s && spy.observe(s));
+}
+</script>
 </body>
 </html>
