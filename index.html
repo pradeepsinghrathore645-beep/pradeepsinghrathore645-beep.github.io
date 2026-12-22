@@ -212,7 +212,33 @@ a.map:hover{transform:translateY(-4px);border-color:#c8643b80;box-shadow:0 18px 
 </style>
 <section id="personal"><div class="wrap">
   <h2>Personal work</h2>
-  <p class="sub" style="color:var(--dim);margin:0">Environments, weapons, props and materials from ArtStation. Each card opens the full project.</p>
+  <p class="sub" style="color:var(--dim);margin:0">My latest stylized environment, plus environments, weapons, props and materials from ArtStation. Each card opens the full project.</p>
+  <style>
+  .feat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-top:26px;border-radius:10px;overflow:hidden;background:var(--band);border:1px solid #ffffff12;color:var(--ink);text-decoration:none;transition:border-color .3s,transform .3s,box-shadow .3s}
+  .feat:hover{border-color:#c8643b80;transform:translateY(-3px);box-shadow:0 18px 40px #0008}
+  .feat .ph{position:relative;aspect-ratio:16/9;overflow:hidden;background:#1b2029}
+  .feat .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .feat:hover .ph img{transform:scale(1.04)}
+  .feat .tx{padding:clamp(20px,3vw,40px);display:grid;align-content:center;gap:10px}
+  .feat .new{justify-self:start;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--rust);color:#f0b090}
+  .feat h3{font-size:clamp(28px,3vw,40px)}
+  .feat p{margin:0;color:#cfd6dd}
+  .feat .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .feat .chips span{font-size:13px;border:1px solid #ffffff26;border-radius:999px;padding:2px 10px;color:var(--dim)}
+  .feat .go{color:var(--teal);font-weight:500;margin-top:4px}
+  @media(max-width:860px){.feat{grid-template-columns:1fr}}
+  </style>
+  <h3 class="sub3">Stylized modular environment <small>Latest</small></h3>
+  <a class="feat" href="stained-glass-hall/">
+    <div class="ph"><img src="img/personal/castle-hall.jpg" alt="Stained Glass Hall: torch-lit stone arches and blue stained-glass windows" loading="lazy"></div>
+    <div class="tx">
+      <span class="new">New · personal project</span>
+      <h3>Stained Glass Hall</h3>
+      <p>A torch-lit castle hall built from a 30-piece modular kit, one trim sheet, a tileable stone texture and a unique chest, with fully baked lighting in Unreal Engine.</p>
+      <div class="chips"><span>Modular kit</span><span>Trim sheet</span><span>Baked lighting</span><span>Unreal Engine</span><span>Blender</span></div>
+      <span class="go">View breakdown ↗</span>
+    </div>
+  </a>
   <h3 class="sub3">Environments</h3>
   <div class="works">
     <a class="work" href="https://pradeepsinghrathore.artstation.com/projects/0l6dkY"><img src="img/personal/old-bar.jpg" alt="The Old Bar, a wooden roadside bar at night under string lights" loading="lazy"><span><b>The Old Bar</b><i>Blender · Substance ↗</i></span></a>

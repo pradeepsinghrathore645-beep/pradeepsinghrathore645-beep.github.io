@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stained Glass Hall · Pradeep Singh</title>
+<meta name="description" content="Stained Glass Hall: a stylized modular castle environment in Unreal Engine by Pradeep Singh, with a modular kit, trim sheet, tileable and unique textures and baked lighting.">
+<meta name="theme-color" content="#0d1015">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8643b'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EPS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Barlow:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d1015;--band:#141922;--ink:#e9ecef;--dim:#9aa4b1;--rust:#c8643b;--teal:#3fd6da}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Barlow,sans-serif;font-weight:600;line-height:1.05;margin:0}
+a{color:var(--teal)}
+img{max-width:100%;display:block}
+.wrap{max-width:1720px;margin-inline:auto;padding-inline:clamp(16px,4vw,56px)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
+nav .wrap{display:flex;gap:24px;align-items:center;height:56px}
+nav b{font-family:"Chakra Petch",sans-serif;font-size:18px;margin-right:auto}
+.back{color:var(--dim)!important;white-space:nowrap}
+@media(max-width:560px){nav .wrap{gap:14px}nav a{font-size:14px}}
+nav a{color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--teal)}
+</style>
+<nav><div class="wrap"><a class="back" href="../#personal">← Portfolio</a><b>Stained Glass Hall</b><a href="#shots">Shots</a><a href="#breakdown">Breakdown</a></div></nav>
+
+<style>
+.hero{position:relative;min-height:min(80vh,800px);display:grid;align-items:end;background:#1a1410 url(img/hero-2-s.jpg) center/cover}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 2%,#0d101599 30%,transparent 65%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-block:48px}
+.hero h1{font-size:clamp(40px,7vw,88px)}
+.hero .kicker{margin:0 0 8px;font-size:16px;color:#f0b090}
+.hero p{font-size:clamp(17px,2vw,20px);max-width:660px;color:#d7dde3;margin:14px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{border:1px solid #ffffff33;border-radius:999px;padding:4px 12px;font-size:14px;background:#0d101580}
+section{padding-block:clamp(36px,5vw,72px)}
+section h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.sub{color:var(--dim);margin:0 0 24px;max-width:760px}
+.band{background:var(--band)}
+.shots{display:grid;gap:16px}
+.shots .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.shots .row{grid-template-columns:1fr}}
+.pic{all:unset;cursor:zoom-in;display:block;border-radius:8px;overflow:hidden;background:#1b2029;position:relative}
+.pic:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.pic img{width:100%;height:auto;transition:transform .5s}
+.pic:hover img{transform:scale(1.02)}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,3vw,48px);align-items:center;padding-block:clamp(24px,3vw,40px);border-top:1px solid #ffffff14}
+.step:first-of-type{border-top:0}
+.step.flip{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.step.flip .txt{order:2}
+@media(max-width:900px){.step,.step.flip{grid-template-columns:1fr}.step.flip .txt{order:0}}
+.step .num{font-family:"Chakra Petch",sans-serif;color:var(--rust);font-size:15px;letter-spacing:.08em}
+.step h3{font-size:clamp(24px,2.6vw,32px);margin:6px 0 10px}
+.step p{margin:0 0 12px;color:#cfd6dd}
+.step ul{margin:0;padding-left:18px;color:var(--dim)}
+.step li{margin:3px 0}
+.stat{display:inline-flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.stat span{font-size:13px;border:1px solid #ffffff26;border-radius:999px;padding:2px 10px;color:#d7dde3}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.pair{grid-template-columns:1fr}}
+.pair figure,.step figure{margin:0}
+figcaption{font-size:13px;color:var(--dim);margin-top:6px}
+footer{padding-block:32px;color:var(--dim);font-size:14px;border-top:1px solid #ffffff14}
+#lb{border:0;padding:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#05070acc;color:var(--ink)}
+#lb::backdrop{background:#000c}
+#lb figure{margin:0;height:100%;display:grid;grid-template-rows:1fr auto;place-items:center;padding:16px}
+#lb img{max-height:calc(100vh - 90px);width:auto;object-fit:contain;border-radius:4px}
+#lb figcaption{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;padding-top:10px;font-size:15px;color:var(--ink)}
+#lb button{background:#ffffff1a;color:var(--ink);border:1px solid #ffffff33;border-radius:6px;min-height:44px;min-width:44px;padding:0 14px;font:inherit;cursor:pointer}
+</style>
+<header class="hero">
+  <img src="img/hero-2.jpg" alt="Torch-lit stone arches and pillars with blue stained-glass windows and two treasure chests" fetchpriority="high">
+  <div class="wrap">
+    <p class="kicker">Stylized modular environment · Unreal Engine</p>
+    <h1>Stained Glass Hall</h1>
+    <p>A warm, torch-lit castle hall built from a small modular kit. Soft painted stone, cool stained-glass light and treasure chests, made with one trim sheet, one tileable texture and a single unique prop texture.</p>
+    <div class="tags"><span>Stylized</span><span>Modular kit</span><span>Trim sheet</span><span>Unreal Engine · baked lighting</span><span>Blender</span></div>
+  </div>
+</header>
+
+<section id="shots"><div class="wrap">
+  <h2>Final shots</h2>
+  <p class="sub">Rendered in Unreal Engine with baked lighting. Click any image to see it full size.</p>
+  <div class="shots">
+    <button class="pic" data-full="img/hero-1.jpg" data-cap="Overhead view of the hall"><img src="img/hero-1.jpg" alt="Overhead view of the hall: four pillars, chests, a broken statue base and window light on the floor" loading="lazy"></button>
+    <div class="row">
+      <button class="pic" data-full="img/hero-2.jpg" data-cap="Arcade of arches and torches"><img src="img/hero-2-s.jpg" alt="Arcade of arches with torches and stained-glass windows" loading="lazy"></button>
+      <button class="pic" data-full="img/hero-3.jpg" data-cap="Side corridor with chest and window"><img src="img/hero-3-s.jpg" alt="Side corridor with a treasure chest under a stained-glass window" loading="lazy"></button>
+    </div>
+  </div>
+</div></section>
+
+<section id="breakdown" class="band"><div class="wrap">
+  <h2>Breakdown</h2>
+  <p class="sub">How the hall was built: a light modular kit in Blender, shared textures, and baked lighting in Unreal Engine checked for even lightmap density.</p>
+
+  <div class="step">
+    <div class="txt"><span class="num">01</span><h3>Modular kit</h3>
+      <p>Walls, corners, a window wall, pillars, arches, trims and floor tiles snap together to build the whole room.</p>
+      <div class="stat"><span>30 pieces</span><span>3,070 triangles</span></div></div>
+    <div class="pair">
+      <figure><button class="pic" data-full="img/kit-textured.jpg" data-cap="Modular kit, textured with wireframe"><img src="img/kit-textured-s.jpg" alt="Modular kit pieces textured with wireframe overlay" loading="lazy"></button><figcaption>Textured with wireframe</figcaption></figure>
+      <figure><button class="pic" data-full="img/kit-clay.jpg" data-cap="Modular kit, clay"><img src="img/kit-clay-s.jpg" alt="Modular kit pieces in grey clay" loading="lazy"></button><figcaption>Clay</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="step flip">
+    <div class="txt"><span class="num">02</span><h3>Trim sheet</h3>
+      <p>One trim sheet textures the arches, pillar caps, bases, ledges and the broken pillar. UVs are laid on the strips so the pieces share one material.</p>
+      <div class="stat"><span>9 objects</span><span>1,787 triangles</span><span>1 material</span></div></div>
+    <button class="pic" data-full="img/trim-sheet.jpg" data-cap="Trim sheet with UV layout and pillar pieces"><img src="img/trim-sheet-s.jpg" alt="Trim sheet texture with UV layout beside the arch and pillar models" loading="lazy"></button>
+  </div>
+
+  <div class="step">
+    <div class="txt"><span class="num">03</span><h3>Tileable stone</h3>
+      <p>The walls and floor use a tileable stone texture, with trim strips for the ledges. A full wall panel stays extremely light.</p>
+      <div class="stat"><span>Wall: 22 triangles</span></div></div>
+    <button class="pic" data-full="img/tileable-wall.jpg" data-cap="Tileable stone texture and wall panel"><img src="img/tileable-wall-s.jpg" alt="Tileable stone texture with the UVs of a wall panel" loading="lazy"></button>
+  </div>
+
+  <div class="step flip">
+    <div class="txt"><span class="num">04</span><h3>Unique prop: chest</h3>
+      <p>The treasure chest has its own hand-textured wood and iron map, laid out to make the most of the texture space.</p>
+      <div class="stat"><span>1,790 triangles</span><span>Unique texture</span></div></div>
+    <button class="pic" data-full="img/chest.jpg" data-cap="Chest UV layout and model"><img src="img/chest-s.jpg" alt="Treasure chest UV layout and textured model" loading="lazy"></button>
+  </div>
+
+  <div class="step">
+    <div class="txt"><span class="num">05</span><h3>Lighting</h3>
+      <p>Fully baked lighting in Unreal Engine: warm torches against cool window light, with stained-glass patterns cast on the floor. Lightmap density was checked so the bake stays even across the room.</p></div>
+    <div class="pair">
+      <figure><button class="pic" data-full="img/lighting-only.jpg" data-cap="Lighting only"><img src="img/lighting-only-s.jpg" alt="Lighting-only view of the hall" loading="lazy"></button><figcaption>Lighting only</figcaption></figure>
+      <figure><button class="pic" data-full="img/lightmap-density.jpg" data-cap="Lightmap density"><img src="img/lightmap-density-s.jpg" alt="Lightmap density view, evenly green across the room" loading="lazy"></button><figcaption>Lightmap density</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 Pradeep Singh · Personal project.</div></footer>
+
+<dialog id="lb" aria-label="Image viewer"><figure><img id="lbi" alt=""><figcaption><button id="lbp" aria-label="Previous image">←</button><span id="lbn"></span><button id="lbx">Close</button><button id="lbf" aria-label="Next image">→</button></figcaption></figure></dialog>
+<script>
+{
+  const pics = [...document.querySelectorAll('.pic')], lb = document.getElementById('lb'), img = document.getElementById('lbi'), cap = document.getElementById('lbn');
+  let cur = 0;
+  const show = i => { cur = (i + pics.length) % pics.length; const p = pics[cur]; img.src = p.dataset.full; img.alt = p.querySelector('img').alt; cap.textContent = p.dataset.cap; };
+  pics.forEach((p, i) => p.addEventListener('click', () => { lb.showModal(); show(i); }));
+  document.getElementById('lbp').onclick = () => show(cur - 1);
+  document.getElementById('lbf').onclick = () => show(cur + 1);
+  document.getElementById('lbx').onclick = () => lb.close();
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') lb.close(); });
+}
+</script>
+</body>
+</html>
