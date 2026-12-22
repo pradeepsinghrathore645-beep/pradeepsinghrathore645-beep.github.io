@@ -147,7 +147,7 @@ footer{padding-block:32px;color:var(--dim);font-size:14px}
 
   // Lightbox: the preview shows at once, then the full image replaces it.
   const lb = document.getElementById('lb'), img = document.getElementById('lbi'), num = document.getElementById('lbn'), stat = document.getElementById('lbs');
-  let cur = 0;
+  let cur = 0; const pre = new Map();
   function show(i) {
     cur = (i + n) % n;
     const s = shots[cur];
@@ -159,6 +159,7 @@ footer{padding-block:32px;color:var(--dim);font-size:14px}
     full.onload = () => { if (shots[cur] === s) { img.src = full.src; stat.textContent = '3840×2160'; } };
     full.onerror = () => { if (shots[cur] === s) stat.textContent = 'Showing preview; the full image could not load.'; };
     full.src = `full/Lighthouse_Shot_${s}.jpg`;
+    [1, -1, 2].forEach(d => { const t = shots[(cur + d + n) % n]; if (!pre.has(t)) { const im = new Image(); im.src = `full/Lighthouse_Shot_${t}.jpg`; pre.set(t, im); } });
   }
   grid.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lb.showModal(); show(+b.dataset.i); });
   document.getElementById('lbp').onclick = () => show(cur - 1);

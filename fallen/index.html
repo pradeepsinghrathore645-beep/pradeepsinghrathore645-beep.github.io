@@ -165,10 +165,8 @@ window.FallenLock = (() => {
     const plain = await dec(k, b64(SECRET).buffer);
     secret = JSON.parse(new TextDecoder().decode(plain)); key = k;
     document.documentElement.classList.add('unlocked');
-    try { sessionStorage.setItem('fallenKey', btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('raw', k))))); } catch (e) {}
     waiters.splice(0).forEach(f => f());
   }
-  (async () => { try { const r = sessionStorage.getItem('fallenKey'); if (r) await tryKey(await crypto.subtle.importKey('raw', b64(r), 'AES-GCM', true, ['decrypt'])); } catch (e) {} })();
   const dlg = document.getElementById('pw'), inp = document.getElementById('pwi'), err = document.getElementById('pwerr');
   document.getElementById('pwc').onclick = () => dlg.close();
   document.getElementById('pwf').addEventListener('submit', async e => {
@@ -216,37 +214,29 @@ document.getElementById('vplay').addEventListener('click', async e => {
 
   // Lightbox: the preview shows at once, then the original PNG replaces it as it arrives.
   const lb = document.getElementById('lb'), img = document.getElementById('lbi'), num = document.getElementById('lbn'), stat = document.getElementById('lbs');
-  const cache = new Map();
-  let cur = 0, ctrl = null;
+  let cur = 0;
+  // Full images download and decrypt once, then the next and previous ones are fetched ahead.
+  const loads = new Map();
+  function load(s) {
+    if (!loads.has(s)) loads.set(s, fetch(`full/shot-${s}.bin`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(buf => FallenLock.decrypt(buf)).then(plain => URL.createObjectURL(new Blob([plain], {type: 'image/jpeg'})))
+      .catch(e => { loads.delete(s); throw e; }));
+    return loads.get(s);
+  }
+  const ahead = () => { if (FallenLock.unlocked) [1, -1, 2].forEach(d => load(shots[(cur + d + n) % n]).catch(() => {})); };
   async function show(i) {
     cur = (i + n) % n;
     const s = shots[cur];
     num.textContent = `Shot ${s} / ${n}`;
     img.alt = `Shot ${s} of the Fallen map`;
-    if (ctrl) ctrl.abort();
-    if (cache.has(s)) { img.src = cache.get(s); stat.textContent = '3840×2160'; return; }
     img.src = `img/shot-${s}-s.jpg`;
     if (!FallenLock.unlocked) { stat.innerHTML = 'Preview · <button type="button" id="lbu" style="min-height:32px">🔒 Unlock full 4K</button> · <a href="mailto:pradeepsinghrathoreofficial@gmail.com?subject=Full%20access%20to%20Fallen">Contact me for full access</a>'; document.getElementById('lbu').onclick = async () => { lb.close(); if (await FallenLock.ask()) { lb.showModal(); show(cur); } }; return; }
     stat.textContent = 'Loading full size…';
-    ctrl = new AbortController();
     try {
-      const r = await fetch(`full/shot-${s}.bin`, {signal: ctrl.signal});
-      const total = +r.headers.get('Content-Length') || 0;
-      const reader = r.body.getReader(), parts = [];
-      let got = 0;
-      for (;;) {
-        const {done, value} = await reader.read();
-        if (done) break;
-        parts.push(value); got += value.length;
-        stat.textContent = total ? `Loading full size… ${Math.round(got / total * 100)}%` : `Loading full size… ${(got / 1e6).toFixed(1)} MB`;
-      }
-      const plain = await FallenLock.decrypt(await new Blob(parts).arrayBuffer());
-      const url = URL.createObjectURL(new Blob([plain], {type: 'image/jpeg'}));
-      cache.set(s, url);
+      const url = await load(s);
       if (shots[cur] === s) { img.src = url; stat.textContent = '3840×2160'; }
-    } catch (e) {
-      if (e.name !== 'AbortError') stat.textContent = 'Showing preview; the full image could not load.';
-    }
+    } catch (e) { if (shots[cur] === s) stat.textContent = 'Showing preview; the full image could not load.'; }
+    ahead();
   }
   grid.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lb.showModal(); show(+b.dataset.i); });
   document.getElementById('lbp').onclick = () => show(cur - 1);
@@ -254,7 +244,6 @@ document.getElementById('vplay').addEventListener('click', async e => {
   document.getElementById('lbx').onclick = () => lb.close();
   lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
   lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') lb.close(); });
-  lb.addEventListener('close', () => { if (ctrl) ctrl.abort(); });
 
 }
 </script>
