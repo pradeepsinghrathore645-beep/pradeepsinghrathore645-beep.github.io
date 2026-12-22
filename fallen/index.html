@@ -23,6 +23,43 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offse
 </style>
 </head>
 <body>
+<style>
+#ytm{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;color:var(--ink)}
+#ytm::backdrop{background:#000e}
+#ytm .wrapv{position:absolute;inset:0;display:grid;place-items:center;padding:56px 16px 72px}
+#ytm .frame{position:relative;width:min(100%,calc((100vh - 140px) * 16 / 9));aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;box-shadow:0 30px 80px #000}
+#ytm iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#ytm .bar{position:absolute;left:0;right:0;bottom:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#ytm .bar a,#ytm .bar button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid #ffffff33;background:#ffffff14;color:var(--ink);font:inherit;text-decoration:none;cursor:pointer}
+#ytm .bar a{background:var(--rust);border-color:var(--rust);color:#fff}
+#ytm .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff14;color:var(--ink);font-size:22px;cursor:pointer}
+</style>
+<script>
+// Plays a YouTube video in a large viewer with fullscreen and an "Open on YouTube" link.
+window.playYT = (id, title) => {
+  if (!location.hostname.endsWith('github.io')) { window.open(`https://youtu.be/${id}`, '_blank', 'noopener'); return; }
+  let d = document.getElementById('ytm');
+  if (!d) {
+    d = document.createElement('dialog'); d.id = 'ytm';
+    d.innerHTML = '<div class="wrapv"><div class="frame"></div></div><button class="x" aria-label="Close video">×</button><div class="bar"><a target="_blank" rel="noopener">Open on YouTube ↗</a><button type="button" class="fs">Full screen</button><button type="button" class="cl">Close</button></div>';
+    document.body.appendChild(d);
+    const stop = () => { d.querySelector('.frame').innerHTML = ''; };
+    d.querySelector('.x').onclick = d.querySelector('.cl').onclick = () => d.close();
+    d.addEventListener('close', stop);
+    d.addEventListener('click', e => { if (e.target === d || e.target.classList.contains('wrapv')) d.close(); });
+    d.querySelector('.fs').onclick = () => { const f = d.querySelector('.frame'); (f.requestFullscreen || f.webkitRequestFullscreen || (() => {})).call(f); };
+  }
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+  f.title = title || 'Fly-through video';
+  f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+  f.setAttribute('allowfullscreen', '');
+  d.querySelector('.frame').replaceChildren(f);
+  d.querySelector('.bar a').href = `https://youtu.be/${id}`;
+  d.showModal();
+};
+</script>
+
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
@@ -183,12 +220,7 @@ window.FallenLock = (() => {
 })();
 document.getElementById('vplay').addEventListener('click', async e => {
   e.preventDefault();
-  if (!(await FallenLock.ask())) return;
-  const a = document.getElementById('vplay'), f = document.createElement('iframe');
-  f.src = `https://www.youtube-nocookie.com/embed/${FallenLock.video()}?autoplay=1&rel=0`;
-  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'Fallen fly-through';
-  f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
-  const box = document.createElement('div'); box.className = 'player'; box.appendChild(f); a.replaceWith(box);
+  if (await FallenLock.ask()) playYT(FallenLock.video(), 'Fallen fly-through');
 });
 </script>
 <dialog id="lb" aria-label="Shot viewer">
