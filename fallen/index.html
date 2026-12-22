@@ -72,8 +72,8 @@ nav a:hover{color:var(--teal)}
 <section id="film"><div class="wrap">
   <h2>Fly-through</h2>
   <p class="sub">One continuous camera flight across Fallen, captured in-engine and set to music.</p>
-  <a class="player" href="https://youtu.be/hs8XMfXHZ64" aria-label="Watch the fly-through on YouTube"><img src="poster.jpg?v=3" alt="Opening frame of the fly-through"><span class="play">▶</span></a>
-  <p><a class="yt" href="https://youtu.be/hs8XMfXHZ64">Watch on YouTube ↗</a></p>
+  <a class="player" href="#unlock" id="vplay" aria-label="Play the fly-through (password protected)"><img src="poster.jpg?v=3" alt="Opening frame of the fly-through"><span class="play">▶</span><span class="lockchip">🔒 Password protected</span></a>
+  <p class="locknote">The fly-through and full-size 4K images are password protected. <a href="mailto:pradeepsinghrathoreofficial@gmail.com?subject=Full%20access%20to%20Fallen">Contact me for full access</a>.</p>
 </div></section>
 
 <style>
@@ -89,7 +89,7 @@ nav a:hover{color:var(--teal)}
 </style>
 <section id="gallery"><div class="wrap">
   <h2>Gallery</h2>
-  <p class="sub">24 in-engine screenshots at 4K. Click any shot to see it full size, and use the arrow keys to browse.</p>
+  <p class="sub">24 in-engine screenshots. Previews are open to everyone; full 4K images need the password. <a href="mailto:pradeepsinghrathoreofficial@gmail.com?subject=Full%20access%20to%20Fallen">Contact me for full access</a>.</p>
   <div class="grid" id="grid"></div>
 </div></section>
 
@@ -123,6 +123,76 @@ footer{padding-block:32px;color:var(--dim);font-size:14px}
 #lb button:hover{background:#ffffff2e}
 #lbs{color:var(--dim)}
 </style>
+<style>
+.lockchip{position:absolute;left:14px;top:14px;font-size:13px;padding:4px 10px;border-radius:999px;background:#0d1015cc;border:1px solid #ffffff33;color:#f0b090}
+.unlocked .lockchip{display:none}
+.locknote{color:var(--dim);margin-top:14px}
+.unlocked .locknote{display:none}
+#pw{border:1px solid #ffffff26;border-radius:10px;background:var(--band);color:var(--ink);padding:28px;width:min(92vw,420px)}
+#pw::backdrop{background:#000b}
+#pw h3{font-size:24px;margin:0 0 6px}
+#pw p{color:var(--dim);margin:0 0 16px}
+#pw input{width:100%;min-height:44px;padding:0 12px;border-radius:6px;border:1px solid #ffffff33;background:#0d1015;color:var(--ink);font:inherit}
+#pw .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+#pw button{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid #ffffff33;background:#ffffff14;color:var(--ink);font:inherit;cursor:pointer}
+#pw button.go{background:var(--rust);border-color:var(--rust);color:#fff}
+#pwerr{color:#ff8a7a;min-height:1.4em;margin:8px 0 0!important}
+#pw .ask{margin:16px 0 0!important;font-size:15px}
+</style>
+<dialog id="pw" aria-labelledby="pwt">
+  <form id="pwf">
+    <h3 id="pwt">🔒 Password protected</h3>
+    <p>The Fallen fly-through and full-size 4K images are shared on request.</p>
+    <label for="pwi" style="font-size:14px;color:var(--dim)">Password</label>
+    <input id="pwi" type="password" autocomplete="current-password" required>
+    <p id="pwerr" role="alert"></p>
+    <div class="row"><button class="go" type="submit">Unlock</button><button type="button" id="pwc">Cancel</button></div>
+    <p class="ask">No password? <a href="mailto:pradeepsinghrathoreofficial@gmail.com?subject=Full%20access%20to%20Fallen">Contact me for full access</a>.</p>
+  </form>
+</dialog>
+<script>
+// Fallen's full images and video link are AES-GCM encrypted; the password derives the key in the browser.
+window.FallenLock = (() => {
+  const SALT = "mW9Rt3HLvoBAleYh+cTCFw==", ITER = 250000, SECRET = "ni71oli3zd3toNh2MQ436jm9iyj1ltsSNGhEhxozFclTq5blh0C1uTD8PtnUUFvyyQ==";
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  let key = null, secret = null, waiters = [];
+  async function derive(pw) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(SALT), iterations: ITER, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, true, ['decrypt']);
+  }
+  async function dec(k, buf) { const u = new Uint8Array(buf); return crypto.subtle.decrypt({name: 'AES-GCM', iv: u.slice(0, 12)}, k, u.slice(12)); }
+  async function tryKey(k) {
+    const plain = await dec(k, b64(SECRET).buffer);
+    secret = JSON.parse(new TextDecoder().decode(plain)); key = k;
+    document.documentElement.classList.add('unlocked');
+    try { sessionStorage.setItem('fallenKey', btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('raw', k))))); } catch (e) {}
+    waiters.splice(0).forEach(f => f());
+  }
+  (async () => { try { const r = sessionStorage.getItem('fallenKey'); if (r) await tryKey(await crypto.subtle.importKey('raw', b64(r), 'AES-GCM', true, ['decrypt'])); } catch (e) {} })();
+  const dlg = document.getElementById('pw'), inp = document.getElementById('pwi'), err = document.getElementById('pwerr');
+  document.getElementById('pwc').onclick = () => dlg.close();
+  document.getElementById('pwf').addEventListener('submit', async e => {
+    e.preventDefault(); err.textContent = 'Checking…';
+    try { await tryKey(await derive(inp.value)); err.textContent = ''; inp.value = ''; dlg.close(); }
+    catch (x) { err.textContent = 'Wrong password. Try again, or contact me for access.'; }
+  });
+  function ask() { return new Promise(res => { if (key) return res(true); waiters.push(() => res(true)); err.textContent = ''; dlg.showModal(); inp.focus(); dlg.addEventListener('close', () => res(!!key), {once: true}); }); }
+  return {
+    get unlocked() { return !!key; }, ask,
+    video: () => secret && secret.yt,
+    decrypt: buf => dec(key, buf)
+  };
+})();
+document.getElementById('vplay').addEventListener('click', async e => {
+  e.preventDefault();
+  if (!(await FallenLock.ask())) return;
+  const a = document.getElementById('vplay'), f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${FallenLock.video()}?autoplay=1&rel=0`;
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'Fallen fly-through';
+  f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+  const box = document.createElement('div'); box.className = 'player'; box.appendChild(f); a.replaceWith(box);
+});
+</script>
 <dialog id="lb" aria-label="Shot viewer">
   <figure>
     <img id="lbi" alt="">
@@ -156,10 +226,11 @@ footer{padding-block:32px;color:var(--dim);font-size:14px}
     if (ctrl) ctrl.abort();
     if (cache.has(s)) { img.src = cache.get(s); stat.textContent = '3840×2160'; return; }
     img.src = `img/shot-${s}-s.jpg`;
+    if (!FallenLock.unlocked) { stat.innerHTML = 'Preview · <button type="button" id="lbu" style="min-height:32px">🔒 Unlock full 4K</button> · <a href="mailto:pradeepsinghrathoreofficial@gmail.com?subject=Full%20access%20to%20Fallen">Contact me for full access</a>'; document.getElementById('lbu').onclick = async () => { lb.close(); if (await FallenLock.ask()) { lb.showModal(); show(cur); } }; return; }
     stat.textContent = 'Loading full size…';
     ctrl = new AbortController();
     try {
-      const r = await fetch(`full/Fallen_Shot_${s}.jpg`, {signal: ctrl.signal});
+      const r = await fetch(`full/shot-${s}.bin`, {signal: ctrl.signal});
       const total = +r.headers.get('Content-Length') || 0;
       const reader = r.body.getReader(), parts = [];
       let got = 0;
@@ -169,7 +240,8 @@ footer{padding-block:32px;color:var(--dim);font-size:14px}
         parts.push(value); got += value.length;
         stat.textContent = total ? `Loading full size… ${Math.round(got / total * 100)}%` : `Loading full size… ${(got / 1e6).toFixed(1)} MB`;
       }
-      const url = URL.createObjectURL(new Blob(parts, {type: 'image/jpeg'}));
+      const plain = await FallenLock.decrypt(await new Blob(parts).arrayBuffer());
+      const url = URL.createObjectURL(new Blob([plain], {type: 'image/jpeg'}));
       cache.set(s, url);
       if (shots[cur] === s) { img.src = url; stat.textContent = '3840×2160'; }
     } catch (e) {
