@@ -128,9 +128,8 @@ nav .links2{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
 .head h2{font-size:clamp(30px,4vw,44px)}
 .head p{margin:0;color:var(--dim)}
 .maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
-@media(min-width:1100px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.maps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1500px){.vids{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:1700px){.maps{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1100px){.vids,.maps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1700px){.vids,.maps{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .map{position:relative;display:flex;flex-direction:column;background:var(--band);border-radius:8px;overflow:hidden;color:var(--ink);text-decoration:none}
 .map .pic{aspect-ratio:16/10;overflow:hidden;background:#1b2029}
 .map .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
@@ -193,6 +192,11 @@ a.map:hover{transform:translateY(-4px);border-color:#c8643b80;box-shadow:0 18px 
         <span class="pl">▶</span>
         <span class="cap"><b>MENA</b><small>4v4v4 domination</small></span>
       </a>
+      <a class="vid" href="https://youtu.be/LXPuLnuAouk" data-yt="LXPuLnuAouk" aria-label="Play the MENA TDM fly-through">
+        <img src="img/vid-menatdm.jpg" alt="Opening view of the MENA TDM fly-through" loading="lazy">
+        <span class="pl">▶</span>
+        <span class="cap"><b>MENA TDM</b><small>Team deathmatch</small></span>
+      </a>
       <a class="vid" href="https://youtu.be/0HMaPVAugo8" data-yt="0HMaPVAugo8" aria-label="Play the Lighthouse fly-through">
         <img src="img/vid-lighthouse.jpg" alt="Opening view of the Lighthouse fly-through" loading="lazy">
         <span class="pl">▶</span>
@@ -233,7 +237,7 @@ a.map:hover{transform:translateY(-4px);border-color:#c8643b80;box-shadow:0 18px 
     </a>
     <a class="map live" href="mena-tdm/">
       <div class="pic"><img src="img/menatdm-01.jpg" alt="MENA TDM: a shaded courtyard with rugs among mud-brick houses at night"></div>
-      <div class="txt"><span class="badge">23 stills</span><h3>MENA TDM</h3><p>A compact night-lit team deathmatch map of mud-brick lanes, courtyards and rooftops.</p><span class="go">Open project ↗</span></div>
+      <div class="txt"><span class="badge">23 stills · fly-through</span><h3>MENA TDM</h3><p>A compact night-lit team deathmatch map of mud-brick lanes, courtyards and rooftops.</p><span class="go">Open project ↗</span></div>
     </a>
     <a class="map live" href="lighthouse/">
       <div class="pic"><img src="img/lighthouse-28.jpg" alt="Lighthouse map, the striped lighthouse on its rocky point"></div>
