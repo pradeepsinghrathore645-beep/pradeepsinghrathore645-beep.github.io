@@ -135,9 +135,9 @@ a.map:hover{transform:translateY(-4px);border-color:#c8643b80;box-shadow:0 18px 
     <h3 class="t">Highlights</h3>
     <p class="sub">Camera fly-throughs of each map, captured in-engine.</p>
     <div class="vids">
-      <a class="vid" href="fallen/#film" aria-label="Fallen fly-through, password protected">
+      <a class="vid locked" href="#" id="fallenVid" aria-label="Fallen fly-through, password protected">
         <img src="img/vid-fallen.jpg" alt="Opening frame of the Fallen fly-through" loading="lazy">
-        <span class="pl">▶</span>
+        <span class="pl lockpl" aria-hidden="true">🔒</span>
         <span class="cap"><b>Fallen</b><small>🔒 Password protected</small></span>
       </a>
       <a class="vid" href="https://youtu.be/-cD3eJepp7k" data-yt="-cD3eJepp7k" aria-label="Play the MENA fly-through">
@@ -169,7 +169,7 @@ a.map:hover{transform:translateY(-4px);border-color:#c8643b80;box-shadow:0 18px 
   <div class="maps">
     <a class="map live" href="fallen/">
       <div class="pic"><img src="img/fallen-09.jpg" alt="Fallen map, central tower"></div>
-      <div class="txt"><span class="badge">24 stills · fly-through</span><h3>Fallen</h3><p>A sci-fi desert outpost built around a giant rotating tower, made for mobile PvP.</p><span class="go">Open project ↗</span></div>
+      <div class="txt"><span class="badge">🔒 Password protected · 24 stills · fly-through</span><h3>Fallen</h3><p>A sci-fi desert outpost built around a giant rotating tower, made for mobile PvP.</p><span class="go">Open project ↗</span></div>
     </a>
     <a class="map live" href="mena/">
       <div class="pic"><img src="img/mena-04.jpg" alt="MENA map at night: a lit courtyard pool among mud-brick houses"></div>
@@ -378,6 +378,67 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--teal)}
   const secs = links.map(a => document.querySelector(a.getAttribute('href')));
   const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach((a, i) => a.classList.toggle('on', secs[i] === e.target)); }), {rootMargin: '-45% 0px -50% 0px'});
   secs.forEach(s => s && spy.observe(s));
+}
+</script>
+<style>
+.vid .lockpl{font-size:26px;padding-left:0;background:#0d1015cc;border:1px solid #ffffff40}
+.vid.locked img{filter:brightness(.75)}
+.fl-unlocked .vid .lockpl{background:var(--rust);border-color:var(--rust)}
+#fpw{border:1px solid #ffffff26;border-radius:10px;background:var(--band);color:var(--ink);padding:28px;width:min(92vw,420px)}
+#fpw::backdrop{background:#000b}
+#fpw h3{font-size:24px;margin:0 0 6px}
+#fpw p{color:var(--dim);margin:0 0 16px}
+#fpw input{width:100%;min-height:44px;padding:0 12px;border-radius:6px;border:1px solid #ffffff33;background:#0d1015;color:var(--ink);font:inherit}
+#fpw .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+#fpw button{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid #ffffff33;background:#ffffff14;color:var(--ink);font:inherit;cursor:pointer}
+#fpw button.go{background:var(--rust);border-color:var(--rust);color:#fff}
+#fpwerr{color:#ff8a7a;min-height:1.4em;margin:8px 0 0!important}
+</style>
+<dialog id="fpw" aria-labelledby="fpwt">
+  <form id="fpwf">
+    <h3 id="fpwt">🔒 Password protected</h3>
+    <p>The Fallen fly-through is shared on request.</p>
+    <label for="fpwi" style="font-size:14px;color:var(--dim)">Password</label>
+    <input id="fpwi" type="password" autocomplete="current-password" required>
+    <p id="fpwerr" role="alert"></p>
+    <div class="row"><button class="go" type="submit">Unlock</button><button type="button" id="fpwc">Cancel</button></div>
+    <p style="margin:16px 0 0;font-size:15px">No password? <a href="mailto:pradeepsinghrathoreofficial@gmail.com?subject=Full%20access%20to%20Fallen">Contact me for full access</a>.</p>
+  </form>
+</dialog>
+<script>
+{
+  // The Fallen video link is AES-GCM encrypted; the password derives the key in the browser.
+  const SALT = "mW9Rt3HLvoBAleYh+cTCFw==", ITER = 250000, SECRET = "ni71oli3zd3toNh2MQ436jm9iyj1ltsSNGhEhxozFclTq5blh0C1uTD8PtnUUFvyyQ==";
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const tile = document.getElementById('fallenVid'), dlg = document.getElementById('fpw'), inp = document.getElementById('fpwi'), err = document.getElementById('fpwerr');
+  let yt = null;
+  async function open(k) {
+    const u = b64(SECRET);
+    const plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: u.slice(0, 12)}, k, u.slice(12));
+    yt = JSON.parse(new TextDecoder().decode(plain)).yt;
+    document.documentElement.classList.add('fl-unlocked');
+    tile.querySelector('.lockpl').textContent = '▶'; tile.classList.remove('locked');
+    try { sessionStorage.setItem('fallenKey', btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('raw', k))))); } catch (e) {}
+  }
+  (async () => { try { const r = sessionStorage.getItem('fallenKey'); if (r) await open(await crypto.subtle.importKey('raw', b64(r), 'AES-GCM', true, ['decrypt'])); } catch (e) {} })();
+  function play() {
+    if (location.hostname.endsWith('github.io')) {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0`;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'Fallen fly-through';
+      const box = document.createElement('div'); box.className = 'vid'; box.appendChild(f); tile.replaceWith(box);
+    } else { window.open(`https://youtu.be/${yt}`, '_blank', 'noopener'); }
+  }
+  tile.addEventListener('click', e => { e.preventDefault(); if (yt) return play(); err.textContent = ''; dlg.showModal(); inp.focus(); });
+  document.getElementById('fpwc').onclick = () => dlg.close();
+  document.getElementById('fpwf').addEventListener('submit', async e => {
+    e.preventDefault(); err.textContent = 'Checking…';
+    try {
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(inp.value), 'PBKDF2', false, ['deriveKey']);
+      const k = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(SALT), iterations: ITER, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, true, ['decrypt']);
+      await open(k); inp.value = ''; err.textContent = ''; dlg.close(); play();
+    } catch (x) { err.textContent = 'Wrong password. Try again, or contact me for access.'; }
+  });
 }
 </script>
 </body>
