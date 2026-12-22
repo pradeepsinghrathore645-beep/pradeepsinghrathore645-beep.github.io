@@ -277,7 +277,7 @@ a.map:hover{transform:translateY(-4px);border-color:#c8643b80;box-shadow:0 18px 
 @media(max-width:560px){.gshots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.gs{flex:0 0 42%;scroll-snap-align:start}}
 #glb{position:fixed;inset:0;z-index:90;background:#05070bf2;display:none;align-items:center;justify-content:center}
 #glb.on{display:flex}
-#glb img{max-height:92vh;max-width:92vw;border-radius:12px;box-shadow:0 20px 60px #000}
+#glb img{max-height:92vh;max-width:92vw;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px #000}
 #glb button{position:absolute;background:#ffffff14;border:1px solid #ffffff30;color:#fff;font-size:26px;width:52px;height:52px;border-radius:50%;cursor:pointer}
 #glb .x{top:18px;right:18px} #glb .pv{left:18px;top:50%;translate:0 -50%} #glb .nx{right:18px;top:50%;translate:0 -50%}
 </style>
@@ -294,21 +294,22 @@ a.map:hover{transform:translateY(-4px);border-color:#c8643b80;box-shadow:0 18px 
     </div>
   </div>
   <div class="gshots">
-      <a class="gs" href="img/games/rp-1.jpg" data-i="0"><img src="img/games/rp-1-s.jpg" alt="Home screen with the Play button" loading="lazy"></a>
-      <a class="gs" href="img/games/rp-2.jpg" data-i="1"><img src="img/games/rp-2-s.jpg" alt="Level 100: free the pets from the poachers" loading="lazy"></a>
-      <a class="gs" href="img/games/rp-3.jpg" data-i="2"><img src="img/games/rp-3-s.jpg" alt="Level 80: each cannon hits only its own colour" loading="lazy"></a>
-      <a class="gs" href="img/games/rp-4.jpg" data-i="3"><img src="img/games/rp-4-s.jpg" alt="Level 33: bombs, chameleons and keys" loading="lazy"></a>
-      <a class="gs" href="img/games/rp-5.jpg" data-i="4"><img src="img/games/rp-5-s.jpg" alt="Level 62: kittens, foxes and dolphins to save" loading="lazy"></a>
-      <a class="gs" href="img/games/rp-6.jpg" data-i="5"><img src="img/games/rp-6-s.jpg" alt="Level 42: 100 levels from relaxing to super hard" loading="lazy"></a>
-      <a class="gs" href="img/games/rp-7.jpg" data-i="6"><img src="img/games/rp-7-s.jpg" alt="Level 12: clear the board to free the pet" loading="lazy"></a>
-      <a class="gs" href="img/games/rp-8.jpg" data-i="7"><img src="img/games/rp-8-s.jpg" alt="How to play in three steps" loading="lazy"></a>
+      <a class="gs lbx" data-g="rp" href="img/games/rp-1.jpg" data-i="0"><img src="img/games/rp-1-s.jpg" alt="Home screen with the Play button" loading="lazy"></a>
+      <a class="gs lbx" data-g="rp" href="img/games/rp-2.jpg" data-i="1"><img src="img/games/rp-2-s.jpg" alt="Level 100: free the pets from the poachers" loading="lazy"></a>
+      <a class="gs lbx" data-g="rp" href="img/games/rp-3.jpg" data-i="2"><img src="img/games/rp-3-s.jpg" alt="Level 80: each cannon hits only its own colour" loading="lazy"></a>
+      <a class="gs lbx" data-g="rp" href="img/games/rp-4.jpg" data-i="3"><img src="img/games/rp-4-s.jpg" alt="Level 33: bombs, chameleons and keys" loading="lazy"></a>
+      <a class="gs lbx" data-g="rp" href="img/games/rp-5.jpg" data-i="4"><img src="img/games/rp-5-s.jpg" alt="Level 62: kittens, foxes and dolphins to save" loading="lazy"></a>
+      <a class="gs lbx" data-g="rp" href="img/games/rp-6.jpg" data-i="5"><img src="img/games/rp-6-s.jpg" alt="Level 42: 100 levels from relaxing to super hard" loading="lazy"></a>
+      <a class="gs lbx" data-g="rp" href="img/games/rp-7.jpg" data-i="6"><img src="img/games/rp-7-s.jpg" alt="Level 12: clear the board to free the pet" loading="lazy"></a>
+      <a class="gs lbx" data-g="rp" href="img/games/rp-8.jpg" data-i="7"><img src="img/games/rp-8-s.jpg" alt="How to play in three steps" loading="lazy"></a>
   </div>
 </div></section>
 <div id="glb" role="dialog" aria-label="Screenshot viewer"><img alt=""><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button><button class="x" aria-label="Close">×</button></div>
 <script>
-(()=>{const L=document.getElementById('glb'),I=L.querySelector('img'),A=[...document.querySelectorAll('.gs')];let k=0;
-const show=i=>{k=(i+A.length)%A.length;I.src=A[k].href;I.alt=A[k].querySelector('img').alt;new Image().src=A[(k+1)%A.length].href};
-A.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();show(i);L.classList.add('on')}));
+(()=>{const L=document.getElementById('glb'),I=L.querySelector('img');let A=[],k=0;
+const alt=a=>(a.querySelector('img')||{}).alt||a.getAttribute('aria-label')||'';
+const show=i=>{k=(i+A.length)%A.length;I.src=A[k].href;I.alt=alt(A[k]);new Image().src=A[(k+1)%A.length].href};
+document.addEventListener('click',e=>{const a=e.target.closest('.lbx');if(!a)return;e.preventDefault();A=[...document.querySelectorAll('.lbx[data-g="'+a.dataset.g+'"]')];show(A.indexOf(a));L.classList.add('on')});
 L.querySelector('.x').onclick=()=>L.classList.remove('on');L.querySelector('.pv').onclick=e=>{e.stopPropagation();show(k-1)};L.querySelector('.nx').onclick=e=>{e.stopPropagation();show(k+1)};
 L.addEventListener('click',e=>{if(e.target===L)L.classList.remove('on')});
 addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key==='Escape')L.classList.remove('on');if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});})();
@@ -392,6 +393,7 @@ addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key===
   <h3 class="sub3">Props</h3>
   <div class="works tall">
     <a class="work " href="https://pradeepsinghrathore.artstation.com/projects/WKEa0X"><img src="img/wpn/gasmask.jpg" alt="Red gas mask with filters and hose" loading="lazy"><span><b>Gas Mask</b><i>Prop texturing ↗</i></span></a>
+    <a class="work lbx" data-g="drum" href="img/drum/d1.jpg"><img src="img/drum/drum-card.jpg" alt="Two wooden drums with leather heads and rope lacing" loading="lazy"><span><b>Wooden Drums</b><i>Marmoset · 11 renders</i></span></a><a class="lbx" data-g="drum" href="img/drum/d2.jpg" hidden aria-label="Both drums standing side by side"></a><a class="lbx" data-g="drum" href="img/drum/d3.jpg" hidden aria-label="Drum heads seen from above"></a><a class="lbx" data-g="drum" href="img/drum/d4.jpg" hidden aria-label="Drums under warm studio light"></a><a class="lbx" data-g="drum" href="img/drum/d5.jpg" hidden aria-label="Three-quarter view with soft vignette"></a><a class="lbx" data-g="drum" href="img/drum/d6.jpg" hidden aria-label="Three-quarter view on a dark backdrop"></a><a class="lbx" data-g="drum" href="img/drum/d7.jpg" hidden aria-label="Side by side under warm light"></a><a class="lbx" data-g="drum" href="img/drum/d8.jpg" hidden aria-label="Top-down view on a dark backdrop"></a><a class="lbx" data-g="drum" href="img/drum/d9.jpg" hidden aria-label="Wireframe over the textured drums"></a><a class="lbx" data-g="drum" href="img/drum/d10.jpg" hidden aria-label="Normal map view"></a><a class="lbx" data-g="drum" href="img/drum/d11.jpg" hidden aria-label="Roughness map view"></a>
   </div>
   <h3 class="sub3">Materials <small>Substance 3D Designer</small></h3>
   <div class="mats">
