@@ -75,9 +75,10 @@ nav b{font-family:"Chakra Petch",sans-serif;font-size:18px;margin-right:auto}
 nav a{color:var(--ink);text-decoration:none;font-size:15px}
 nav a:hover,nav a.on{color:var(--teal)}
 nav .links2{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
-@media(max-width:640px){nav b{display:none}nav .wrap{justify-content:center}nav .links2{gap:18px}nav a{font-size:14px;white-space:nowrap}}
+@media(max-width:640px){nav b{display:none}nav .wrap{justify-content:center}nav .links2{gap:14px}nav a{font-size:13.5px;white-space:nowrap}}
+@media(max-width:420px){nav .links2{gap:11px}nav a{font-size:13px}}
 </style>
-<nav><div class="wrap"><b>Pradeep Singh</b><div class="links2"><a href="#supergaming">SuperGaming</a><a href="#personal">Personal</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b>Pradeep Singh</b><div class="links2"><a href="#supergaming">SuperGaming</a><a href="#games">My Games</a><a href="#personal">Personal</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div></div></nav>
 
 <style>
 .hero{position:relative;min-height:min(62vh,620px);display:grid;align-items:end;background:#1a1410 url(img/fallen-09.jpg) center/cover}
@@ -251,6 +252,67 @@ a.map:hover{transform:translateY(-4px);border-color:#c8643b80;box-shadow:0 18px 
 
 </div></section>
 
+<style>
+#games{padding-block:0 clamp(32px,5vw,72px)}
+#games h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.game{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-top:26px;border-radius:10px;overflow:hidden;background:var(--band);border:1px solid #ffffff12}
+.game .ph{aspect-ratio:16/9;background:#1b2029}
+.game .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.game .tx{padding:clamp(20px,3vw,40px);display:grid;align-content:center;gap:12px}
+.game .ttl{display:flex;align-items:center;gap:14px}
+.game .ttl img{width:64px;height:64px;border-radius:14px;box-shadow:0 6px 18px #0007}
+.game h3{font-size:clamp(28px,3vw,40px);margin:0}
+.game .ttl small{display:block;color:#f0b090;font-size:14px}
+.game p{margin:0;color:#cfd6dd}
+.game ul{margin:0;padding-left:18px;color:#cfd6dd}
+.game li{margin:2px 0}
+.game .chips{display:flex;flex-wrap:wrap;gap:6px}
+.game .chips span{font-size:13px;border:1px solid #ffffff26;border-radius:999px;padding:2px 10px;color:var(--dim)}
+.gshots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:14px}
+.gs{display:block;border-radius:10px;overflow:hidden;border:1px solid #ffffff14;background:#1b2029;aspect-ratio:1/2;transition:transform .3s,border-color .3s}
+.gs:hover{transform:translateY(-3px);border-color:#c8643b80}
+.gs img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:1099px){.gshots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:860px){.game{grid-template-columns:1fr}}
+@media(max-width:560px){.gshots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.gs{flex:0 0 42%;scroll-snap-align:start}}
+#glb{position:fixed;inset:0;z-index:90;background:#05070bf2;display:none;align-items:center;justify-content:center}
+#glb.on{display:flex}
+#glb img{max-height:92vh;max-width:92vw;border-radius:12px;box-shadow:0 20px 60px #000}
+#glb button{position:absolute;background:#ffffff14;border:1px solid #ffffff30;color:#fff;font-size:26px;width:52px;height:52px;border-radius:50%;cursor:pointer}
+#glb .x{top:18px;right:18px} #glb .pv{left:18px;top:50%;translate:0 -50%} #glb .nx{right:18px;top:50%;translate:0 -50%}
+</style>
+<section id="games"><div class="wrap">
+  <h2>My Games</h2>
+  <p class="sub" style="color:var(--dim);margin:0">Games I've designed and built myself, from art to gameplay.</p>
+  <div class="game">
+    <div class="ph"><img src="img/games/rp-cover.jpg" alt="Rescue Pawpets key art: a caged pet on a colourful cube board in a toy town" loading="lazy"></div>
+    <div class="tx">
+      <div class="ttl"><img src="img/games/rp-icon.jpg" alt="Rescue Pawpets app icon"><div><h3>Rescue Pawpets</h3><small>Hyper-casual puzzle · mobile and web</small></div></div>
+      <p>A cosy colour-matching puzzle. Poachers have caged the pets: tap cannons to fire cubes of their own colour, clear the board and set each animal free.</p>
+      <ul><li>100 levels, from relaxing to super hard</li><li>Bombs, chameleon blocks, keys and other twists</li><li>Stylized low-poly town and building kit modelled in Blender</li><li>Built in Unity for Android and web</li></ul>
+      <div class="chips"><span>Unity</span><span>Blender</span><span>Game design</span><span>UI</span><span>Android</span><span>WebGL</span></div>
+    </div>
+  </div>
+  <div class="gshots">
+      <a class="gs" href="img/games/rp-1.jpg" data-i="0"><img src="img/games/rp-1-s.jpg" alt="Home screen with the Play button" loading="lazy"></a>
+      <a class="gs" href="img/games/rp-2.jpg" data-i="1"><img src="img/games/rp-2-s.jpg" alt="Level 100: free the pets from the poachers" loading="lazy"></a>
+      <a class="gs" href="img/games/rp-3.jpg" data-i="2"><img src="img/games/rp-3-s.jpg" alt="Level 80: each cannon hits only its own colour" loading="lazy"></a>
+      <a class="gs" href="img/games/rp-4.jpg" data-i="3"><img src="img/games/rp-4-s.jpg" alt="Level 33: bombs, chameleons and keys" loading="lazy"></a>
+      <a class="gs" href="img/games/rp-5.jpg" data-i="4"><img src="img/games/rp-5-s.jpg" alt="Level 62: kittens, foxes and dolphins to save" loading="lazy"></a>
+      <a class="gs" href="img/games/rp-6.jpg" data-i="5"><img src="img/games/rp-6-s.jpg" alt="Level 42: 100 levels from relaxing to super hard" loading="lazy"></a>
+      <a class="gs" href="img/games/rp-7.jpg" data-i="6"><img src="img/games/rp-7-s.jpg" alt="Level 12: clear the board to free the pet" loading="lazy"></a>
+      <a class="gs" href="img/games/rp-8.jpg" data-i="7"><img src="img/games/rp-8-s.jpg" alt="How to play in three steps" loading="lazy"></a>
+  </div>
+</div></section>
+<div id="glb" role="dialog" aria-label="Screenshot viewer"><img alt=""><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button><button class="x" aria-label="Close">×</button></div>
+<script>
+(()=>{const L=document.getElementById('glb'),I=L.querySelector('img'),A=[...document.querySelectorAll('.gs')];let k=0;
+const show=i=>{k=(i+A.length)%A.length;I.src=A[k].href;I.alt=A[k].querySelector('img').alt;new Image().src=A[(k+1)%A.length].href};
+A.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();show(i);L.classList.add('on')}));
+L.querySelector('.x').onclick=()=>L.classList.remove('on');L.querySelector('.pv').onclick=e=>{e.stopPropagation();show(k-1)};L.querySelector('.nx').onclick=e=>{e.stopPropagation();show(k+1)};
+L.addEventListener('click',e=>{if(e.target===L)L.classList.remove('on')});
+addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key==='Escape')L.classList.remove('on');if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});})();
+</script>
 <style>
 #personal{padding-block:0 clamp(32px,5vw,72px)}
 #personal h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
