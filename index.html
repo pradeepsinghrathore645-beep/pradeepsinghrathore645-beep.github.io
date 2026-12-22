@@ -101,6 +101,60 @@ a.map:hover .pic img{transform:scale(1.05)}
       <div class="txt"><span class="badge">Rendering soon</span><h3>MENA</h3><p>Stills and fly-through coming next.</p></div>
     </div>
   </div>
+
+  <style>
+  .hl{margin-top:clamp(40px,6vw,64px)}
+  .hl h3.t{font-size:clamp(24px,3vw,32px);margin:0 0 6px}
+  .hl .sub{color:var(--dim);margin:0 0 20px}
+  .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+  .vid{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#1b2029;color:var(--ink);text-decoration:none;border:0;padding:0;cursor:pointer;font:inherit;text-align:left}
+  .vid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .vid:hover img{transform:scale(1.04)}
+  .vid::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0d1015e6 8%,transparent 55%)}
+  .vid .cap{position:absolute;left:16px;right:16px;bottom:12px;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:8px}
+  .vid b{font-family:"Chakra Petch",sans-serif;font-size:22px;font-weight:600}
+  .vid small{color:var(--dim);font-size:13px}
+  .vid .pl{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--rust);display:grid;place-items:center;font-size:24px;padding-left:4px;z-index:1;box-shadow:0 8px 24px #0009}
+  .vid.soon{cursor:default}
+  .vid.soon img{filter:grayscale(.6) brightness(.55)}
+  .vid.soon .pl{inset:auto;left:50%;top:45%;transform:translate(-50%,-50%);background:#0d1015b3;border:1px solid #ffffff33;font-size:13px;width:auto;height:auto;padding:6px 14px;border-radius:999px;box-shadow:none;white-space:nowrap}
+  .vid.blank{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#171c25 0 14px,#141922 14px 28px)}
+  .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  </style>
+  <div class="hl" id="highlights">
+    <h3 class="t">Highlights</h3>
+    <p class="sub">Camera fly-throughs of each map, captured in-engine.</p>
+    <div class="vids">
+      <a class="vid" href="https://youtu.be/hs8XMfXHZ64" data-yt="hs8XMfXHZ64" aria-label="Play the Fallen fly-through">
+        <img src="img/vid-fallen.jpg" alt="Opening frame of the Fallen fly-through" loading="lazy">
+        <span class="pl">▶</span>
+        <span class="cap"><b>Fallen</b><small>Fly-through</small></span>
+      </a>
+      <div class="vid soon" aria-label="Lighthouse fly-through, coming soon">
+        <img src="img/vid-lighthouse.jpg" alt="The Lighthouse map" loading="lazy">
+        <span class="pl">Video coming soon</span>
+        <span class="cap"><b>Lighthouse</b><small>Fly-through</small></span>
+      </div>
+      <div class="vid soon blank" aria-label="MENA fly-through, coming soon">
+        <span class="pl">Video coming soon</span>
+        <span class="cap"><b>MENA</b><small>Fly-through</small></span>
+      </div>
+    </div>
+  </div>
+  <script>
+  // On the GitHub site, play YouTube in place; elsewhere the link opens YouTube.
+  if (location.hostname.endsWith('github.io')) {
+    document.querySelectorAll('.vid[data-yt]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true; f.title = a.getAttribute('aria-label');
+      const box = document.createElement('div'); box.className = 'vid'; box.appendChild(f);
+      a.replaceWith(box);
+    }, {once: true}));
+  }
+  </script>
 </div></section>
 
 <style>
