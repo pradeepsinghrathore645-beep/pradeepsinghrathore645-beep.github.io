@@ -115,8 +115,8 @@ nav .links2{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
     <div class="cta"><a class="btn" href="#supergaming">View SuperGaming work</a><a class="btn ghost gh-only" href="Pradeep_Singh_Resume.pdf" download>Download resume (PDF)</a><a class="btn ghost" href="#contact">Get in touch</a></div>
     <div class="stats">
       <div><b>4+ years</b><span>in game art</span></div>
-      <div><b>4 maps</b><span>for mobile PvP at SuperGaming</span></div>
-      <div><b>110 shots</b><span>4K, captured in-engine</span></div>
+      <div><b>5 maps</b><span>for mobile PvP at SuperGaming</span></div>
+      <div><b>133 shots</b><span>4K, captured in-engine</span></div>
       <div><b>AAA</b><span>Alan Wake 2 · Flight Simulator</span></div>
     </div>
   </div>
@@ -128,8 +128,9 @@ nav .links2{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
 .head h2{font-size:clamp(30px,4vw,44px)}
 .head p{margin:0;color:var(--dim)}
 .maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
-@media(min-width:1100px){.vids,.maps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1500px){.vids,.maps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1100px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.maps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1500px){.vids{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1700px){.maps{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .map{position:relative;display:flex;flex-direction:column;background:var(--band);border-radius:8px;overflow:hidden;color:var(--ink);text-decoration:none}
 .map .pic{aspect-ratio:16/10;overflow:hidden;background:#1b2029}
 .map .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
@@ -224,11 +225,15 @@ a.map:hover{transform:translateY(-4px);border-color:#c8643b80;box-shadow:0 18px 
           <a class="lkask" href="mailto:pradeepsinghrathoreofficial@gmail.com?subject=Full%20access%20to%20Fallen">No password? Contact me for access</a>
         </div>
       </div>
-      <div class="txt"><span class="badge"><span class="fl-tag">🔒 Password protected · </span>24 stills · fly-through</span><h3>Fallen</h3><p>A sci-fi desert outpost built around a giant rotating tower, made for mobile PvP.</p><a class="go" href="fallen/" id="fallenGo">Open project ↗</a></div>
+      <div class="txt"><span class="badge"><span class="fl-tag">🔒 Locked · </span>24 stills · fly-through</span><h3>Fallen</h3><p>A sci-fi desert outpost built around a giant rotating tower, made for mobile PvP.</p><a class="go" href="fallen/" id="fallenGo">Open project ↗</a></div>
     </div>
     <a class="map live" href="mena/">
       <div class="pic"><img src="img/mena-01.jpg" alt="MENA map at night: an overview of lit mud-brick rooftops and glass pavilions"></div>
       <div class="txt"><span class="badge">25 stills · fly-through</span><h3>MENA</h3><p>A night-lit 4v4v4 domination map where Najdi mud-brick houses meet a modern skyline.</p><span class="go">Open project ↗</span></div>
+    </a>
+    <a class="map live" href="mena-tdm/">
+      <div class="pic"><img src="img/menatdm-01.jpg" alt="MENA TDM: a shaded courtyard with rugs among mud-brick houses at night"></div>
+      <div class="txt"><span class="badge">23 stills</span><h3>MENA TDM</h3><p>A compact night-lit team deathmatch map of mud-brick lanes, courtyards and rooftops.</p><span class="go">Open project ↗</span></div>
     </a>
     <a class="map live" href="lighthouse/">
       <div class="pic"><img src="img/lighthouse-28.jpg" alt="Lighthouse map, the striped lighthouse on its rocky point"></div>
