@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MENA · Pradeep Singh</title>
-<meta name="description" content="MENA, a 4v4v4 domination map by SuperGaming inspired by Saudi Najdi mud-brick architecture and a modern skyline, shown at night: fly-through and 40 4K in-engine screenshots by Pradeep Singh.">
+<meta name="description" content="MENA, a 4v4v4 domination map by SuperGaming inspired by Saudi Najdi mud-brick architecture and a modern skyline, shown at night: fly-through and 25 4K in-engine screenshots by Pradeep Singh.">
 <meta name="theme-color" content="#0d1015">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8643b'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EPS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,7 +47,7 @@ nav a:hover{color:var(--teal)}
 .tags span{border:1px solid #ffffff33;border-radius:999px;padding:4px 12px;font-size:14px;background:#0d101580}
 </style>
 <header class="hero">
-  <img src="img/hero.jpg" alt="A lit mud-brick watchtower among palms, with a modern city skyline behind at dusk" fetchpriority="high">
+  <img src="img/hero.jpg" alt="A lit mud-brick courtyard with a blossoming tree and palms at dusk" fetchpriority="high">
   <div class="wrap">
     <p class="kicker">SuperGaming</p>
     <h1>MENA</h1>
@@ -90,7 +90,7 @@ nav a:hover{color:var(--teal)}
 </style>
 <section id="gallery"><div class="wrap">
   <h2>Gallery</h2>
-  <p class="sub">40 in-engine screenshots at 4K. Click any shot to see it full size, and use the arrow keys to browse.</p>
+  <p class="sub">25 in-engine screenshots at 4K. Click any shot to see it full size, and use the arrow keys to browse.</p>
   <div class="grid" id="grid"></div>
 </div></section>
 
@@ -139,9 +139,9 @@ footer{padding-block:32px;color:var(--dim);font-size:14px}
 
 <script>
 {
-  const n = 40, pad = i => String(i).padStart(2, '0');
+  const n = 25, pad = i => String(i).padStart(2, '0');
   const shots = Array.from({length: n}, (_, i) => pad(i + 1));
-  const wide = new Set(['14', '36']);
+  const wide = new Set(['07', '22']);
   const grid = document.getElementById('grid');
   grid.innerHTML = shots.map((s, i) => `<button data-i="${i}" class="${wide.has(s) ? 'wide' : ''}" aria-label="Open shot ${s}"><img src="img/shot-${s}-s.jpg" alt="Shot ${s} of the MENA map" loading="lazy"><span>Shot ${s}</span></button>`).join('');
 
