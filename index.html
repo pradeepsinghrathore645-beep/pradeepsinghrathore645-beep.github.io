@@ -128,8 +128,8 @@ nav .links2{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
 .head h2{font-size:clamp(30px,4vw,44px)}
 .head p{margin:0;color:var(--dim)}
 .maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
-@media(min-width:1100px){.vids{grid-template-columns:repeat(3,minmax(0,1fr))}.maps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1500px){.maps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1100px){.vids,.maps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1500px){.vids,.maps{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .map{position:relative;display:flex;flex-direction:column;background:var(--band);border-radius:8px;overflow:hidden;color:var(--ink);text-decoration:none}
 .map .pic{aspect-ratio:16/10;overflow:hidden;background:#1b2029}
 .map .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
@@ -197,6 +197,11 @@ a.map:hover{transform:translateY(-4px);border-color:#c8643b80;box-shadow:0 18px 
         <span class="pl">▶</span>
         <span class="cap"><b>Lighthouse</b><small>60-player battle royale</small></span>
       </a>
+      <a class="vid" href="https://youtu.be/bg7dEC6JbS0" data-yt="bg7dEC6JbS0" aria-label="Play the Favela TDM fly-through">
+        <img src="img/vid-favela.jpg" alt="Opening view of the Favela TDM fly-through" loading="lazy">
+        <span class="pl">▶</span>
+        <span class="cap"><b>Favela TDM</b><small>Team deathmatch</small></span>
+      </a>
     </div>
   </div>
   <script>
@@ -231,7 +236,7 @@ a.map:hover{transform:translateY(-4px);border-color:#c8643b80;box-shadow:0 18px 
     </a>
     <a class="map live" href="favela/">
       <div class="pic"><img src="img/favela-01.jpg" alt="Favela map: brick houses and a small plaza in a hillside favela"></div>
-      <div class="txt"><span class="badge">16 stills</span><h3>Favela TDM</h3><p>A compact team deathmatch map of alleys, stairways and rooftops in a Brazilian favela.</p><span class="go">Open project ↗</span></div>
+      <div class="txt"><span class="badge">16 stills · fly-through</span><h3>Favela TDM</h3><p>A compact team deathmatch map of alleys, stairways and rooftops in a Brazilian favela.</p><span class="go">Open project ↗</span></div>
     </a>
   </div>
 
