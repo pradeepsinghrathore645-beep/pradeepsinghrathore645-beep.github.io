@@ -310,7 +310,7 @@ a.map:hover{transform:translateY(-4px);border-color:#c8643b80;box-shadow:0 18px 
 (()=>{const L=document.getElementById('glb'),I=L.querySelector('img'),C=L.querySelector('.cap');let A=[],k=0;
 const alt=a=>(a.querySelector('img')||{}).alt||a.getAttribute('aria-label')||'';
 const show=i=>{k=(i+A.length)%A.length;I.src=A[k].href;I.alt=alt(A[k]);C.textContent=(A[0].dataset.cap?A[0].dataset.cap+'  ':'')+(A.length>1?(k+1)+' / '+A.length:'');new Image().src=A[(k+1)%A.length].href};
-document.addEventListener('click',e=>{const a=e.target.closest('.lbx');if(!a)return;e.preventDefault();A=[...document.querySelectorAll('.lbx[data-g="'+a.dataset.g+'"]')];show(A.indexOf(a));L.classList.add('on')});
+document.addEventListener('click',e=>{const a=e.target.closest('.lbx,.lbx-open');if(!a)return;e.preventDefault();A=[...document.querySelectorAll('.lbx[data-g="'+a.dataset.g+'"]')];show(a.dataset.i!=null?+a.dataset.i:A.indexOf(a));L.classList.add('on')});
 L.querySelector('.x').onclick=()=>L.classList.remove('on');L.querySelector('.pv').onclick=e=>{e.stopPropagation();show(k-1)};L.querySelector('.nx').onclick=e=>{e.stopPropagation();show(k+1)};
 L.addEventListener('click',e=>{if(e.target===L)L.classList.remove('on')});
 addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key==='Escape')L.classList.remove('on');if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});})();
@@ -360,6 +360,10 @@ addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key===
   .feat .chips span{font-size:13px;border:1px solid #ffffff26;border-radius:999px;padding:2px 10px;color:var(--dim)}
   .feat .go{color:var(--teal);font-weight:500;margin-top:4px}
   @media(max-width:860px){.feat{grid-template-columns:1fr}}
+  .drumf{margin:14px 0 16px}.drumf:hover{transform:none}.drumf button{border:0;padding:0;background:none;cursor:zoom-in;display:block;width:100%}
+  .drumf .ph{background:#0c0d10}.dthumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .dthumbs button{aspect-ratio:16/9;border-radius:6px;overflow:hidden;border:1px solid #ffffff1a!important}.dthumbs img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.dthumbs button:hover img{transform:scale(1.06)}
+  .drumf .go{color:var(--dim);font-weight:400;font-size:14px}
   </style>
   <h3 class="sub3">Stylized modular environment <small>Latest</small></h3>
   <a class="feat" href="stained-glass-hall/">
@@ -392,9 +396,19 @@ addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key===
     <a class="work " href="https://pradeepsinghrathore.artstation.com/projects/684xBn"><img src="img/wpn/t90-tank.jpg" alt="T-90 Bhishma tank in camouflage" loading="lazy"><span><b>T-90 Bhishma Tank</b><i>Substance · Marmoset ↗</i></span></a>
   </div>
   <h3 class="sub3">Props</h3>
+  <div class="feat drumf">
+    <button class="ph lbx-open" data-g="drum" data-i="0" aria-label="Open the drum renders"><img src="img/drum/d1.jpg" alt="Two wooden drums with leather heads and rope lacing, rendered in Marmoset Toolbag" loading="lazy"></button>
+    <div class="tx">
+      <span class="new">Game-ready prop</span>
+      <h3>Wooden Drums</h3>
+      <p>A pair of hand-laced wooden drums with stretched leather heads, optimized to 3,500 polys for real-time use. Sculpted and modelled in ZBrush and Blender, textured in Substance Painter and rendered in Marmoset Toolbag.</p>
+      <div class="chips"><span>3,500 polys</span><span>ZBrush</span><span>Blender</span><span>Substance Painter</span><span>Marmoset Toolbag</span></div>
+      <div class="dthumbs"><button class="lbx-open" data-g="drum" data-i="1" aria-label="Open: Both drums standing side by side"><img src="img/drum/d2-s.jpg" alt="" loading="lazy"></button><button class="lbx-open" data-g="drum" data-i="2" aria-label="Open: Drum heads seen from above"><img src="img/drum/d3-s.jpg" alt="" loading="lazy"></button><button class="lbx-open" data-g="drum" data-i="8" aria-label="Open: Wireframe over the textured drums"><img src="img/drum/d9-s.jpg" alt="" loading="lazy"></button><button class="lbx-open" data-g="drum" data-i="9" aria-label="Open: Normal map view"><img src="img/drum/d10-s.jpg" alt="" loading="lazy"></button></div>
+      <span class="go">Click any image for all 11 renders</span>
+    </div>
+  </div><a class="lbx" data-g="drum" href="img/drum/d1.jpg" hidden aria-label="Front view of the two wooden drums" data-cap="Wooden Drums · Low-poly game prop optimized to 3,500 polys. Modelled in ZBrush and Blender, textured in Substance Painter, rendered in Marmoset Toolbag."></a><a class="lbx" data-g="drum" href="img/drum/d2.jpg" hidden aria-label="Both drums standing side by side"></a><a class="lbx" data-g="drum" href="img/drum/d3.jpg" hidden aria-label="Drum heads seen from above"></a><a class="lbx" data-g="drum" href="img/drum/d4.jpg" hidden aria-label="Drums under warm studio light"></a><a class="lbx" data-g="drum" href="img/drum/d5.jpg" hidden aria-label="Three-quarter view with soft vignette"></a><a class="lbx" data-g="drum" href="img/drum/d6.jpg" hidden aria-label="Three-quarter view on a dark backdrop"></a><a class="lbx" data-g="drum" href="img/drum/d7.jpg" hidden aria-label="Side by side under warm light"></a><a class="lbx" data-g="drum" href="img/drum/d8.jpg" hidden aria-label="Top-down view on a dark backdrop"></a><a class="lbx" data-g="drum" href="img/drum/d9.jpg" hidden aria-label="Wireframe over the textured drums"></a><a class="lbx" data-g="drum" href="img/drum/d10.jpg" hidden aria-label="Normal map view"></a><a class="lbx" data-g="drum" href="img/drum/d11.jpg" hidden aria-label="Roughness map view"></a>
   <div class="works tall">
     <a class="work " href="https://pradeepsinghrathore.artstation.com/projects/WKEa0X"><img src="img/wpn/gasmask.jpg" alt="Red gas mask with filters and hose" loading="lazy"><span><b>Gas Mask</b><i>Prop texturing ↗</i></span></a>
-    <a class="work lbx" data-g="drum" href="img/drum/d1.jpg" data-cap="Wooden Drums · Low-poly game prop optimized to 3,500 polys. Modelled in ZBrush and Blender, textured in Substance Painter, rendered in Marmoset Toolbag."><img src="img/drum/drum-card.jpg" alt="Two wooden drums with leather heads and rope lacing" loading="lazy"><span><b>Wooden Drums</b><i>3.5k polys · Painter · Marmoset</i></span></a><a class="lbx" data-g="drum" href="img/drum/d2.jpg" hidden aria-label="Both drums standing side by side"></a><a class="lbx" data-g="drum" href="img/drum/d3.jpg" hidden aria-label="Drum heads seen from above"></a><a class="lbx" data-g="drum" href="img/drum/d4.jpg" hidden aria-label="Drums under warm studio light"></a><a class="lbx" data-g="drum" href="img/drum/d5.jpg" hidden aria-label="Three-quarter view with soft vignette"></a><a class="lbx" data-g="drum" href="img/drum/d6.jpg" hidden aria-label="Three-quarter view on a dark backdrop"></a><a class="lbx" data-g="drum" href="img/drum/d7.jpg" hidden aria-label="Side by side under warm light"></a><a class="lbx" data-g="drum" href="img/drum/d8.jpg" hidden aria-label="Top-down view on a dark backdrop"></a><a class="lbx" data-g="drum" href="img/drum/d9.jpg" hidden aria-label="Wireframe over the textured drums"></a><a class="lbx" data-g="drum" href="img/drum/d10.jpg" hidden aria-label="Normal map view"></a><a class="lbx" data-g="drum" href="img/drum/d11.jpg" hidden aria-label="Roughness map view"></a>
   </div>
   <h3 class="sub3">Materials <small>Substance 3D Designer</small></h3>
   <div class="mats">
