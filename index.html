@@ -78,16 +78,17 @@ nav .links2{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
 @media(max-width:640px){nav b{display:none}nav .wrap{justify-content:center}nav .links2{gap:14px}nav a{font-size:13.5px;white-space:nowrap}}
 @media(max-width:420px){nav .links2{gap:11px}nav a{font-size:13px}}
 </style>
-<nav><div class="wrap"><b>Pradeep Singh</b><div class="links2"><a href="#supergaming">SuperGaming</a><a href="#games">My Games</a><a href="#personal">Personal</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b>Pradeep Singh</b><div class="links2"><a href="#supergaming">SuperGaming</a><a href="#games">My Games</a><a href="#personal">Personal</a><a href="#about">About</a><a href="#contact">Contact</a></div></div></nav>
 
 <style>
 .hero{position:relative;min-height:min(62vh,620px);display:grid;align-items:end;background:#1a1410 url(img/fallen-09.jpg) center/cover}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 3%,#0d1015aa 35%,transparent 70%),linear-gradient(90deg,#0d1015d9 0%,#0d101599 38%,transparent 70%)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-block:44px}
-.hero h1{font-size:clamp(40px,6.5vw,76px)}
+.hero h1{font-size:clamp(48px,8.5vw,112px);line-height:.95;letter-spacing:-.03em;margin:0}
 .hero p{font-size:clamp(17px,2vw,20px);max-width:600px;color:#d7dde3;margin:14px 0 0}
-.hero .role{margin:0 0 10px;font-size:16px;color:#f0b090}
+.hero .role{margin:0 0 16px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#f0b090;display:flex;align-items:center;gap:10px}.hero .role::before{content:"";width:9px;height:9px;border-radius:2px;background:#e8735a}
+.hero p.disc{font-size:14px;color:#aeb8c2;letter-spacing:.02em;margin-top:12px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:var(--rust);color:#fff;text-decoration:none;font-weight:500}
 .btn.ghost{background:#0d101599;border:1px solid #ffffff40}
@@ -106,16 +107,11 @@ nav .links2{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
   <div class="wrap">
     <p class="role">Senior 3D Artist · Environment art &amp; hard-surface</p>
     <h1>Pradeep Singh</h1>
-    <ul class="quick">
-      <li><a href="mailto:pradeepsinghrathoreofficial@gmail.com"><span>Email</span>pradeepsinghrathoreofficial@gmail.com</a></li>
-      <li><a href="tel:+917296816641"><span>Mobile</span>+91 72968 16641</a></li>
-      <li><a href="https://www.linkedin.com/in/pradeep-singh-5b578916b"><span>LinkedIn</span>pradeep-singh-5b578916b</a></li>
-      <li><a href="https://pradeepsinghrathore.artstation.com/"><span>ArtStation</span>pradeepsinghrathore</a></li>
-    </ul>
     <p>Game-ready buildings, props and materials for large real-time maps, from modeling and baking to engine integration, LODs and lightmaps.</p>
+    <p class="disc">Environment Art · Hard-Surface · Props · Materials · Lightmaps &amp; Optimization</p>
     <div class="cta"><a class="btn" href="#supergaming">View SuperGaming work</a><a class="btn ghost gh-only" href="Pradeep_Singh_Resume.pdf" download>Download resume (PDF)</a><a class="btn ghost" href="#contact">Get in touch</a></div>
     <div class="stats">
-      <div><b>4+ years</b><span>in game art</span></div>
+      <div><b>5 years</b><span>in game art</span></div>
       <div><b>5 maps</b><span>for mobile PvP at SuperGaming</span></div>
       <div><b>133 shots</b><span>4K, captured in-engine</span></div>
       <div><b>AAA</b><span>Alan Wake 2 · Flight Simulator</span></div>
@@ -149,8 +145,31 @@ a.map:hover{transform:translateY(-4px);border-color:#c8643b80;box-shadow:0 18px 
 <section id="supergaming"><div class="wrap">
   <div class="head">
     <h2>SuperGaming portfolio</h2>
-    <p>Senior 3D Artist since Aug 2026 · Associate 3D Artist 2024–2026. Maps for the mobile battle royale Indus.</p>
+    <p>Maps, buildings and props for the mobile shooters Indus and Prime Rush.</p>
   </div>
+  <div class="myrole">
+    <div class="rl">
+      <small>My role at SuperGaming</small>
+      <h3>Environment Artist</h3>
+      <p>Senior 3D Artist · Aug 2026 – present<br>Associate 3D Artist · 2024 – 2026</p>
+    </div>
+    <ul>
+      <li><b>World building</b>Buildings, props and foliage for large battle royale and team deathmatch maps.</li>
+      <li><b>Materials</b>PBR texturing, tileable materials, trim sheets and texture atlases.</li>
+      <li><b>Lighting</b>Lightmap UVs, baked lighting and lighting troubleshooting.</li>
+      <li><b>Optimization</b>LODs, collision meshes, UV optimization and texture packing for mobile.</li>
+      <li><b>Engine integration</b>Asset setup, level dressing and scene assembly in engine.</li>
+      <li><b>Tools &amp; automation</b>Custom tools and AI-assisted workflows that speed up production.</li>
+    </ul>
+  </div>
+  <h3 class="sub3 shiph">Shipped titles</h3>
+  <div class="tcards ship">
+      <a class="tcard" href="https://www.youtube.com/watch?v=m4noSJqxvCI"><img src="img/titles/indus.jpg" alt="" loading="lazy"><small>Mobile battle royale</small><b>Indus Battle Royale</b><u>Watch trailer on YouTube ↗</u></a>
+      <a class="tcard" href="https://play.google.com/store/apps/details?id=com.playhera.primerush&amp;hl=en_IN"><img src="img/titles/prime-mena.jpg" alt="" loading="lazy"><small>Mobile PvP</small><b>Prime Rush (MENA)</b><u>View on Google Play ↗</u></a>
+      <a class="tcard" href="https://play.google.com/store/search?q=PRIME%20RUSH&amp;c=apps&amp;hl=en_IN"><img src="img/titles/prime-latam.jpg" alt="" loading="lazy"><small>Mobile PvP</small><b>Prime Rush (LATAM)</b><u>Find on Google Play ↗</u></a>
+    </div>
+    <h3 class="uph">Upcoming release</h3>
+    <a class="upc" href="https://play.google.com/store/apps/details?id=com.primeheroes.game"><img src="img/titles/prime-heroes.jpg" alt="Prime Heroes app icon" loading="lazy"><span><small>Mobile hero shooter</small><b>Prime Heroes: PvP Hero Shooter</b><u>Pre-register on Google Play</u></span><i aria-hidden="true">↗</i></a>
   <style>
   .hl{margin-bottom:clamp(36px,5vw,56px)}
   .hl h3.t{font-size:clamp(24px,3vw,32px);margin:0 0 6px}
@@ -438,7 +457,7 @@ addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key===
 
 <style>
 #resume{background:var(--band);padding-block:clamp(32px,5vw,72px)}
-#resume h2,#contact h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+#resume h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
 .lead{max-width:760px;color:#cfd6dd;font-size:17px;margin:0 0 32px}
 .cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
@@ -462,6 +481,99 @@ addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key===
 .flow p{margin:4px 0 0;color:var(--dim);font-size:15px}
 .edu{display:grid;gap:10px;margin-top:22px}
 </style>
+<style>
+#about{padding-block:clamp(48px,7vw,96px)}
+.absec{border-top:1px solid #ffffff14;padding-block:clamp(48px,7vw,96px)}
+.roles li{font-weight:500;padding:10px 16px}
+section.absec .ab h2{font-size:clamp(44px,6.5vw,88px);line-height:1;letter-spacing:-.03em;margin:0 0 26px}
+@media(max-width:480px){.cb{padding:14px 16px}.cb.main{font-size:14px;white-space:nowrap}}
+.cbtns{display:flex;flex-wrap:wrap;gap:12px}
+.cb{display:inline-flex;align-items:center;gap:14px;padding:16px 22px;border-radius:8px;border:1px solid #ffffff26;color:var(--ink);font-weight:700;font-size:clamp(15px,1.5vw,19px);text-decoration:none;transition:transform .2s,background .2s;overflow-wrap:anywhere}
+.cb:hover{transform:translateY(-2px);background:#ffffff0d}
+.cb.main{background:#e8735a;border-color:#e8735a;color:#16110f}.cb.main:hover{background:#f0866e}
+.phone{display:flex;align-items:baseline;gap:22px;margin:24px 0 0}
+.phone span{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.phone a{color:var(--ink);font-size:20px;text-underline-offset:5px}
+
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:32px}
+.ab .lbl{margin:8px 0 0;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#cfd6dd;display:flex;align-items:center;gap:12px;align-self:start}
+.ab .lbl::before{content:"";width:9px;height:9px;border-radius:2px;background:#e8735a}
+.ab h2{font-size:clamp(44px,6.5vw,88px);line-height:1;letter-spacing:-.03em;margin:0 0 22px}
+.ab .bio p{font-size:clamp(17px,1.6vw,21px);line-height:1.65;color:#c3cbd3;margin:0 0 18px;max-width:900px}
+.ab h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#cfd6dd;margin:34px 0 14px;font-weight:700}
+.kskills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#ffffff14;border:1px solid #ffffff14;border-radius:10px;overflow:hidden}
+.kskills div{background:#11151c;padding:16px 18px}.kskills b{font-size:16px}.kskills p{margin:4px 0 0;color:var(--dim);font-size:14.5px;line-height:1.5}
+@media(max-width:640px){.kskills{grid-template-columns:1fr}}
+.eng.ico li{display:flex;align-items:center;gap:12px;padding:12px 18px}.eng.ico svg{width:28px;height:28px;flex:none}
+.mono{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:#fff;flex:none;border:1px solid #ffffff2a}
+@media(max-width:480px){.eng.ico li{font-size:15px;padding:10px 14px}.eng.ico svg,.mono{width:22px;height:22px}}
+.eng{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:0;padding:0}
+.eng li{border:1px solid #ffffff1f;border-radius:8px;padding:12px 20px;font-weight:700;font-size:17px;background:#141922}
+.tcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tcards.ship .tcard{justify-items:center;text-align:center;padding:22px 18px}.tcards.ship .tcard img{width:112px;height:112px;border-radius:18px;object-fit:cover;display:block;margin-bottom:10px;box-shadow:0 8px 22px #0008;transition:transform .3s}.tcards.ship .tcard:hover img{transform:scale(1.05)}
+#supergaming .tcards.ship{margin:14px 0 34px}
+.myrole{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:28px;margin:22px 0 30px;padding:26px;border:1px solid #e8735a55;border-radius:12px;background:linear-gradient(135deg,#e8735a1a,#141922 55%)}
+.myrole small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f0b090;font-weight:700}
+.myrole h3{font-size:clamp(30px,3.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:8px 0 12px;color:#ff8e74}
+.myrole .rl p{margin:0;color:#c3cbd3;font-size:15px;line-height:1.7}
+.myrole ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+.myrole li{color:var(--dim);font-size:14.5px;line-height:1.5;padding-left:14px;border-left:2px solid #e8735a88}
+.myrole li b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+@media(max-width:860px){.myrole{grid-template-columns:1fr}.myrole ul{grid-template-columns:1fr}}
+@media(min-width:1100px){.vids{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1700px){.vids{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:700px){.hero::after{background:linear-gradient(to top,var(--bg) 2%,#0d1015e6 45%,#0d1015b3 100%)}
+.tcards.ship .tcard{grid-template-columns:72px 1fr;justify-items:start;text-align:left;column-gap:16px;row-gap:2px;padding:14px}
+.tcards.ship .tcard img{width:72px;height:72px;border-radius:14px;margin:0;grid-row:1/4}}
+.uph{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#cfd6dd;margin:28px 0 14px;font-weight:700}
+.upc{display:flex;align-items:center;gap:22px;border:1px solid #ffffff1a;border-radius:10px;padding:16px 22px 16px 16px;background:#141922;color:var(--ink);text-decoration:none;transition:border-color .25s,transform .25s}
+.upc:hover{border-color:#e8735a99;transform:translateY(-2px)}
+.upc img{width:96px;height:96px;border-radius:14px;object-fit:cover;flex:none;box-shadow:0 8px 22px #0008}
+.upc span{display:grid;gap:4px;flex:1}.upc small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#f0b090}.upc b{font-size:clamp(17px,1.8vw,22px)}.upc u{color:var(--dim);font-size:14px;text-underline-offset:3px}
+.upc i{font-style:normal;font-size:22px;color:var(--dim)}
+#supergaming .upc{margin-bottom:34px}#supergaming .tcards.ship{margin-bottom:0}
+@media(max-width:480px){.upc{gap:14px}.upc img{width:72px;height:72px}.upc i{display:none}}
+.tcard{display:grid;gap:6px;align-content:start;border:1px solid #ffffff1a;border-radius:10px;padding:18px;background:#141922;color:var(--ink);text-decoration:none;transition:border-color .25s,transform .25s}
+a.tcard:hover{border-color:#e8735a99;transform:translateY(-2px)}
+.tcard small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#f0b090}
+.tcard b{font-size:18px}
+.tcard u{color:var(--dim);font-size:14px;text-underline-offset:3px}
+.tcard span{color:var(--dim);font-size:14px}
+.ab .more{display:inline-flex;gap:8px;margin-top:34px;color:var(--ink);font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:6px}
+@media(max-width:860px){.ab{grid-template-columns:1fr;gap:10px}.tcards{grid-template-columns:1fr}}
+</style>
+<section id="about"><div class="wrap ab">
+  <p class="lbl">About</p>
+  <div>
+    <h2>I’m Pradeep Singh.</h2>
+    <div class="bio">
+      <p>I’m a 3D Environment Artist with 5 years of experience working with multiple teams across different game projects, contributing to the production and delivery of finished games. At SuperGaming I build the props, buildings, foliage and materials for large battle royale and team deathmatch maps; before that I worked at Lakshya Digital on AAA titles including Alan Wake 2 and Microsoft Flight Simulator.</p>
+      <p>I bring together artistic skill, technical knowledge and production experience, so I can contribute across many stages of development, from blockouts and asset creation to texturing, lighting, optimization and engine integration.</p>
+    </div>
+    <h3>What I do</h3>
+    <div class="kskills">
+      <div><b>3D asset creation</b><p>Props, environment blockouts, foliage and production-ready assets.</p></div>
+      <div><b>Texturing &amp; baking</b><p>PBR texturing, tileable materials, trim sheets, texture baking and material creation.</p></div>
+      <div><b>Tools</b><p>Blender, Maya, ZBrush, Substance Painter and Substance Designer.</p></div>
+      <div><b>Engine integration</b><p>Unreal Engine, Unity and Roblox.</p></div>
+      <div><b>Optimization</b><p>LODs, texture atlasing, UV optimization and texture packing.</p></div>
+      <div><b>Lighting</b><p>Lightmap UVs, baked lighting and troubleshooting.</p></div>
+      <div><b>Pipeline &amp; collaboration</b><p>Git, GitHub, SourceTree, team coordination and technical problem-solving.</p></div>
+      <div><b>Automation &amp; AI</b><p>Custom tools and AI to automate repetitive tasks and speed up production.</p></div>
+    </div>
+    <h3>Engines I’ve worked with</h3>
+    <ul class="eng ico" aria-label="Engines I’ve worked with"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/></svg><span>Unity</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 0a12 12 0 1012 12A12 12 0 0012 0zm0 23.52A11.52 11.52 0 1123.52 12 11.52 11.52 0 0112 23.52zm7.13-9.791c-.206.997-1.126 3.557-4.06 4.942l-1.179-1.325-1.988 2a7.338 7.338 0 01-5.804-2.978 2.859 2.859 0 00.65.123c.326.006.678-.114.678-.66v-5.394a.89.89 0 00-1.116-.89c-.92.212-1.656 2.509-1.656 2.509a7.304 7.304 0 012.528-5.597 7.408 7.408 0 013.73-1.721c-1.006.573-1.57 1.507-1.57 2.29 0 1.262.76 1.109.984.923v7.28a1.157 1.157 0 00.148.256 1.075 1.075 0 00.88.445c.76 0 1.747-.868 1.747-.868V9.172c0-.6-.452-1.324-.905-1.572 0 0 .838-.149 1.484.346a5.537 5.537 0 01.387-.425c1.508-1.48 2.929-1.902 4.112-2.112 0 0-2.151 1.69-2.151 3.96 0 1.687.043 5.801.043 5.801.799.771 1.986-.342 3.059-1.441Z"/></svg><span>Unreal Engine</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00A2FF" d="M 13.936 15.356 L 1.826 12.112 L 0 18.93 L 18.928 24 L 21.608 14.01 L 14.79 12.18 L 13.936 15.356 Z M 5.072 0 L 2.394 9.992 L 9.21 11.822 L 10.064 8.644 L 22.174 11.89 L 24 5.072 L 5.072 0 Z"/></svg><span>Roblox Studio</span></li></ul>
+    <h3>Tools I use</h3>
+    <ul class="eng ico" aria-label="Tools I use"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E87D0D" d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg><span>Blender</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#37A5CC" d="M4.348 0 .69 2.203v16.875l3.657-2.203h17.297V1.219c0-.67-.551-1.219-1.22-1.219H4.349zm18.297 3.75v14.125H4.627l-1.943 1.17v3.736c0 .67.55 1.219 1.218 1.219H23.31V3.75h-.664zm-14.471.025h2.937l1.885 7.508 1.977-7.48-.012-.028h2.857v9.354h-2.216v-6.04l-1.565 6.026v.014h-2.203l-1.656-6.28v6.28H8.174V3.775zm1.33 14.762h1.18l1.068 3.543h-.902l-.217-.773H9.568l-.197.773h-.88l1.013-3.543zm1.918 0h.932l.648 1.494.643-1.494h.894l-1.113 2.133v1.41h-.887v-1.406l-1.117-2.137zm3.826 0h1.18l1.068 3.543h-.9l-.217-.773h-1.065l-.197.773h-.88l1.011-3.543zm-5.156.582-.362 1.53h.73l-.368-1.53zm5.744 0-.36 1.53h.73l-.37-1.53z"/></svg><span>Maya</span></li><li><i class="mono" style="background:#3a3f47" aria-hidden="true">Zb</i><span>ZBrush</span></li><li><i class="mono" style="background:#1f4a3c" aria-hidden="true">Pt</i><span>Substance Painter</span></li><li><i class="mono" style="background:#2c3d57" aria-hidden="true">Ds</i><span>Substance Designer</span></li><li><i class="mono" style="background:#4a3524" aria-hidden="true">Mt</i><span>Marmoset Toolbag</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F05032" d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></svg><span>Git</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2684FF" d="M11.999 0C6.756 0 2.474 4.245 2.474 9.525c0 4.21 2.769 7.792 6.572 9.047v4.764c0 .37.295.664.664.664h4.506a.661.661 0 0 0 .664-.664v-4.764c.025-.008.049-.019.074-.027v.064c3.694-1.22 6.412-4.634 6.565-8.687.005-.124.007-.25.007-.375v-.022c0-.152-.006-.304-.013-.455C21.275 4.037 17.125 0 11.999 0Zm0 6.352a3.214 3.214 0 0 1 2.664 5.005v.002A3.218 3.218 0 0 1 12 12.775a3.212 3.212 0 0 1 0-6.424z"/></svg><span>SourceTree</span></li></ul>
+    <h3>AAA credits · Lakshya Digital</h3>
+    <div class="tcards">
+      <div class="tcard"><small>Remedy Entertainment</small><b>Alan Wake 2</b><span>Environment assets</span></div>
+      <div class="tcard"><small>Flight simulation</small><b>Microsoft Flight Simulator</b><span>Game-ready 3D assets</span></div>
+      <div class="tcard"><small>AAA production</small><b>Daybreak</b><span>Game-ready 3D assets</span></div>
+    </div>
+    <a class="more" href="#resume">View experience, skills &amp; education <span aria-hidden="true">↓</span></a>
+  </div>
+</div></section>
 <section id="resume"><div class="wrap">
   <div class="head"><h2>Resume</h2><a class="btn ghost gh-only" href="Pradeep_Singh_Resume.pdf" download>Download PDF</a></div>
   <p class="lead">3D game artist with professional studio experience creating game-ready environment assets for real-time production. Specializes in hard-surface modeling, buildings and props, PBR texturing, tileable materials, trim sheets and texture atlases.</p>
@@ -492,20 +604,10 @@ addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key===
       </div>
     </div>
   </div>
-  <div class="credits">
-    <div><span>Mobile battle royale</span><b>Indus · Prime Rush</b></div>
-    <div><span>AAA credits</span><b>Alan Wake 2 · Microsoft Flight Simulator · Daybreak</b></div>
-  </div>
-  <div class="flow">
-    <div><b>Model</b><p>Environment buildings, props and hard-surface assets.</p></div>
-    <div><b>UV &amp; bake</b><p>UV mapping, baking and game-ready preparation.</p></div>
-    <div><b>Materials</b><p>PBR texturing, tileable materials, trim sheets and atlases.</p></div>
-    <div><b>Engine &amp; automate</b><p>Integration, LODs, lightmaps, colliders and AI-assisted tools.</p></div>
-  </div>
 </div></section>
 
 <style>
-#contact{padding-block:clamp(32px,5vw,72px)}
+#contact{padding-block:clamp(48px,7vw,96px)}
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:20px}
 .contact a,.contact div{display:block;background:var(--band);border-radius:8px;padding:16px 20px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
 .contact a:hover{outline:1px solid var(--teal)}
@@ -518,20 +620,30 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--teal)}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 </style>
-<section id="contact"><div class="wrap">
-  <h2>Contact</h2>
-  <div class="contact">
-    <a href="mailto:pradeepsinghrathoreofficial@gmail.com"><span>Email</span><b>pradeepsinghrathoreofficial@gmail.com</b></a>
-    <a href="tel:+917296816641"><span>Mobile</span><b>+91 72968 16641</b></a>
-    <a href="https://www.linkedin.com/in/pradeep-singh-5b578916b"><span>LinkedIn</span><b>linkedin.com/in/pradeep-singh-5b578916b</b></a>
-    <a href="https://pradeepsinghrathore.artstation.com"><span>ArtStation</span><b>pradeepsinghrathore.artstation.com</b></a>
+<section id="roles" class="absec"><div class="wrap ab">
+  <p class="lbl">Opportunities</p>
+  <div>
+    <h2>Open to these roles</h2>
+    <ul class="eng roles" aria-label="Open to these roles"><li>Senior 3D Artist</li><li>Senior Environment Artist</li><li>Hard-Surface Artist</li><li>Prop Artist</li></ul>
+  </div>
+</div></section>
+<section id="contact" class="absec"><div class="wrap ab">
+  <p class="lbl">Contact</p>
+  <div>
+    <h2>Get in touch.</h2>
+    <div class="cbtns">
+      <a class="cb main" href="mailto:pradeepsinghrathoreofficial@gmail.com">pradeepsinghrathoreofficial@gmail.com <span aria-hidden="true">↗</span></a>
+      <a class="cb" href="https://www.linkedin.com/in/pradeep-singh-5b578916b">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="cb" href="https://pradeepsinghrathore.artstation.com/">ArtStation <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="phone"><span>Phone</span><a href="tel:+917296816641">+91 72968 16641</a></p>
   </div>
 </div></section>
 <footer><div class="wrap"><span>© 2026 Pradeep Singh · Senior 3D Environment Artist</span><div class="fl"><a href="https://pradeepsinghrathore.artstation.com/">ArtStation</a><a href="https://www.linkedin.com/in/pradeep-singh-5b578916b">LinkedIn</a><a href="mailto:pradeepsinghrathoreofficial@gmail.com">Email</a><a href="#top">Back to top ↑</a></div></div></footer>
 <script>
 {
   // Fade sections in as they scroll into view.
-  const els = document.querySelectorAll('.hl, .maps, .works, .mats, .links, .cols, .credits, .flow, .contact');
+  const els = document.querySelectorAll('.hl, .maps, .works, .mats, .links, .cols, .credits, .flow');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
     els.forEach(el => { el.classList.add('reveal'); io.observe(el); });
