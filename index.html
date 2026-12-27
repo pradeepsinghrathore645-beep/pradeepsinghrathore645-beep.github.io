@@ -389,6 +389,7 @@ addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key===
 @media(min-width:700px) and (max-width:1099px){.works.tall{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .works.env{grid-template-columns:repeat(6,minmax(0,1fr))!important}.works.env .work{grid-column:span 2}.works.env .work:nth-child(-n+2){grid-column:span 3}
 .works.wpn .work{aspect-ratio:4/3}
+.works.veh .work:first-child{grid-column:span 4!important;aspect-ratio:16/9}
 .work .wprev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;z-index:0}.work .wprev.on{opacity:1}
 .works.env .work b{font-size:clamp(20px,1.8vw,28px)}.works.env .work i{font-size:15px}
 @media(max-width:699px){.works.env{grid-template-columns:minmax(0,1fr)!important}.works.env .work,.works.env .work:nth-child(-n+2){grid-column:auto}}
@@ -454,8 +455,8 @@ addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key===
     <a class="work " href="https://pradeepsinghrathore.artstation.com/"><img src="img/prod/knife.jpg" alt="Curved combat knife with a worn steel blade and wooden handle" loading="lazy"><span><b>Combat Knife</b><i>Hard-surface · texturing ↗</i></span></a>
   </div>
   <h3 class="sub3" id="vehicles">Vehicles</h3>
-  <div class="works tall">
-    <a class="work " href="https://pradeepsinghrathore.artstation.com/projects/684xBn"><img src="img/wpn/t90-tank.jpg" alt="T-90 Bhishma tank in camouflage" loading="lazy"><span><b>T-90 Bhishma Tank</b><i>Substance · Marmoset ↗</i></span></a>
+  <div class="works env wpn veh">
+    <a class="work " href="https://pradeepsinghrathore.artstation.com/projects/684xBn"><img src="img/wpn/t90-tank.jpg?v=2" alt="T-90 Bhishma tank in camouflage" loading="lazy"><span><b>T-90 Bhishma Tank</b><i>Substance · Marmoset ↗</i></span></a>
   </div>
   <h3 class="sub3" id="props">Props</h3>
   <div class="feat drumf">
@@ -821,7 +822,7 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--teal)}
 .rail a.sb span{font-size:12.5px;font-weight:600;color:#cfd6dd;padding:4px 9px}
 .rail a.gon i{background:var(--y);box-shadow:0 0 10px #f5c51888}
 
-#weapons,#vehicles{scroll-margin-top:80px}
+#weapons,#vehicles,#envs,#props,#highlights{scroll-margin-top:80px}
 @media(max-width:899px),(hover:none) and (pointer:coarse){.rail{display:none}}
 
 /* ---- coordinated accents + hover brackets ---- */
@@ -885,7 +886,7 @@ if(gh){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){embed(true
 document.querySelectorAll('.cmpw input').forEach(r=>r.addEventListener('input',()=>r.parentNode.style.setProperty('--x',r.value+'%')));
 })();
 </script>
-<nav class="rail" aria-label="Jump to section"><a class="m" href="#supergaming" data-g="sg"><i></i><span>SuperGaming</span></a><a class="sb" href="#supergaming" data-s="supergaming" data-g="sg"><i></i><span>Unity</span></a><a class="sb" href="#roblox" data-s="roblox" data-g="sg"><i></i><span>Roblox</span></a><a class="m" href="#personal" data-g="pw"><i></i><span>Personal work</span></a><a class="sb" href="#games" data-s="games" data-g="pw"><i></i><span>My games</span></a><a class="sb" href="#envs" data-s="envs" data-g="pw"><i></i><span>Environments</span></a><a class="sb" href="#weapons" data-s="weapons" data-g="pw"><i></i><span>Weapons</span></a><a class="sb" href="#vehicles" data-s="vehicles" data-g="pw"><i></i><span>Vehicles</span></a><a class="sb" href="#props" data-s="props" data-g="pw"><i></i><span>Props</span></a><a class="m" href="#about" data-g="ab"><i></i><span>About me</span></a><a class="sb" href="#resume" data-s="resume" data-g="ab"><i></i><span>Resume</span></a><a class="m" href="#contact" data-g="ct"><i></i><span>Contact</span></a></nav>
+<nav class="rail" aria-label="Jump to section"><a class="m" href="#supergaming" data-g="sg"><i></i><span>SuperGaming</span></a><a class="sb" href="#highlights" data-s="highlights" data-g="sg"><i></i><span>Unity</span></a><a class="sb" href="#roblox" data-s="roblox" data-g="sg"><i></i><span>Roblox</span></a><a class="m" href="#personal" data-g="pw"><i></i><span>Personal work</span></a><a class="sb" href="#games" data-s="games" data-g="pw"><i></i><span>My games</span></a><a class="sb" href="#envs" data-s="envs" data-g="pw"><i></i><span>Environments</span></a><a class="sb" href="#weapons" data-s="weapons" data-g="pw"><i></i><span>Weapons</span></a><a class="sb" href="#vehicles" data-s="vehicles" data-g="pw"><i></i><span>Vehicles</span></a><a class="sb" href="#props" data-s="props" data-g="pw"><i></i><span>Props</span></a><a class="m" href="#about" data-g="ab"><i></i><span>About me</span></a><a class="sb" href="#resume" data-s="resume" data-g="ab"><i></i><span>Resume</span></a><a class="m" href="#contact" data-g="ct"><i></i><span>Contact</span></a></nav>
 <script>
 (()=>{const subs=[...document.querySelectorAll('.rail a[data-s]')],mains=[...document.querySelectorAll('.rail a.m')];
 const order=[...subs,...mains.filter(m=>!document.querySelector('.rail a.sb[data-g="'+m.dataset.g+'"]'))].map(a=>({a,el:document.querySelector(a.getAttribute('href'))})).filter(o=>o.el);
