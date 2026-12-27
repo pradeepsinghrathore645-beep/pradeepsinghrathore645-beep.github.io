@@ -302,10 +302,11 @@ a.map:hover{transform:translateY(-4px);border-color:#f5c51880;box-shadow:0 18px 
   </div>
 
   <div class="rbph" id="rb-mena"><span>R02</span><h3>MENA Domination</h3><p>Prime Rush MENA, moved from Unity to Roblox Studio with my own transfer tool.</p></div>
-  <figure class="gpv rbwide">
-    <div class="gpm yt" data-yt="UirHnscP3LA"><img class="ytthumb" src="https://i.ytimg.com/vi/UirHnscP3LA/hqdefault.jpg" alt="The MENA domination map ported to Roblox Studio" loading="lazy" onerror="this.remove()"><span class="ytfb">MENA Domination · Roblox</span><button class="ythd big">▶ Play</button></div>
-    <figcaption><span class="pt pk">R02 · MENA Domination · Unity → Roblox</span><b>The whole MENA domination map, moved to Roblox</b><span>I ported the entire Prime Rush MENA domination map from Unity to Roblox Studio, carrying across every building, prop and material to keep the look of the original. I also built a custom AI-assisted tool that automates the Unity-to-Roblox transfer, cutting a full scene move down to one or two clicks for faster integration.</span><i>Roblox Studio · Unity → Roblox tool · <a href="https://youtu.be/UirHnscP3LA">Watch on YouTube ↗</a></i></figcaption>
-  </figure>
+  <div class="rb2">
+    <figure class="gpv"><div class="gpm"><video src="vid/mena-roblox.mp4" poster="vid/mena-roblox.jpg" muted loop playsinline autoplay preload="metadata" title="MENA domination map in Roblox Studio"></video><button class="snd" aria-label="Turn sound on">🔇</button></div><figcaption><span class="pt pk">Roblox Studio · Walkthrough</span></figcaption></figure>
+    <figure class="gpv"><div class="gpm yt" data-yt="QZno5pNjS9s"><img class="ytthumb" src="https://i.ytimg.com/vi/QZno5pNjS9s/maxresdefault.jpg" alt="MENA domination in Roblox, YouTube video" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/QZno5pNjS9s/hqdefault.jpg'}else{this.onerror=null;this.src='vid/mena-roblox-yt.jpg'}"><span class="ytfb">MENA Domination · YouTube</span><button class="ythd big">▶ Play</button></div><figcaption><span class="pt pk">YouTube · HD · <a href="https://youtu.be/QZno5pNjS9s">Open ↗</a></span></figcaption></figure>
+  </div>
+  <div class="rbdesc"><span class="pt pk">R02 · MENA Domination · Unity → Roblox</span><b>The whole MENA domination map, moved to Roblox</b><span>I ported the entire Prime Rush MENA domination map from Unity to Roblox Studio, carrying across every building, prop and material to keep the look of the original. I also built a custom AI-assisted tool that automates the Unity-to-Roblox transfer, cutting a full scene move down to one or two clicks for faster integration.</span><i>Roblox Studio · Unity → Roblox tool · Walkthrough + YouTube</i></div>
 </div></section>
 <style>
 #games{padding-block:0 clamp(32px,5vw,72px)}
@@ -739,6 +740,13 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--teal)}
 .rbtabs a b{font-family:var(--mono);font-size:12px;color:var(--p);font-weight:700}
 .rbtabs a:hover{border-color:var(--p);background:#ff5fa214}
 #rb-oasis,#rb-mena{scroll-margin-top:90px}
+.rb2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.rb2 figcaption{padding:10px 16px!important;border-top:2px solid var(--p)!important}
+.rb2 figcaption a{color:var(--p)}
+.rbdesc{display:grid;gap:6px;margin-top:16px;padding:18px 20px;background:var(--band);border:1px solid #ffffff14;border-left:2px solid var(--p);border-radius:10px}
+.rbdesc .pt{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--p)}
+.rbdesc b{font-size:clamp(19px,1.8vw,24px)}.rbdesc span:not(.pt){color:var(--dim);max-width:900px}.rbdesc i{font-style:normal;font-family:var(--mono);font-size:12.5px;color:#cfd6dd}
+@media(max-width:900px){.rb2{grid-template-columns:1fr}}
 .rbwide{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:18px}
 .rbwide figcaption{border-top:0!important;border-left:2px solid var(--p);align-content:center}
 .gpm .ytfb{position:absolute;inset:0;display:grid;place-items:start;padding:16px 18px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--p);background:radial-gradient(circle at 50% 40%,#ff5fa222,#0d1015 70%);z-index:0}
