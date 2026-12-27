@@ -285,7 +285,7 @@ a.map:hover{transform:translateY(-4px);border-color:#f5c51880;box-shadow:0 18px 
 
 <section id="roblox"><div class="wrap">
   <div class="rbhead">
-    <div><p class="kicker">Roblox Studio · <span>High fidelity</span></p><h2>Roblox</h2></div>
+    <div><p class="kicker">SuperGaming · <span>Roblox Studio</span></p><h2>Roblox</h2></div>
     <p>Worlds built in Roblox Studio, pushing materials, lighting and scale toward realism on a platform known for simple blocks.</p>
   </div>
   <div class="rbtabs" role="navigation" aria-label="Roblox projects"><a href="#rb-oasis"><b>R01</b> The Oasis</a><a href="#rb-mena"><b>R02</b> MENA Domination</a></div>
@@ -437,7 +437,7 @@ addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key===
       <span class="go">View breakdown ↗</span>
     </div>
   </a>
-  <h3 class="sub3">Environments</h3>
+  <h3 class="sub3" id="envs">Environments</h3>
   <div class="works env">
     <a class="work" href="https://pradeepsinghrathore.artstation.com/projects/0l6dkY"><img src="img/personal/old-bar.jpg" alt="The Old Bar, a wooden roadside bar at night under string lights" loading="lazy"><span><b>The Old Bar</b><i>Blender · Substance ↗</i></span></a>
     <a class="work " href="https://pradeepsinghrathore.artstation.com/projects/YBlBnP"><img src="img/personal/medieval-town.jpg" alt="Medieval Town, sunlit market street" loading="lazy"><span><b>Medieval Town</b><i>Unreal Engine 5 ↗</i></span></a>
@@ -445,7 +445,7 @@ addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key===
     <a class="work " href="https://pradeepsinghrathore.artstation.com/projects/OGvo4g"><img src="img/personal/forest-village.jpg" alt="Forest village in a pine valley" loading="lazy"><span><b>Forest Village</b><i>Unreal Engine 5 ↗</i></span></a>
     <a class="work " href="https://pradeepsinghrathore.artstation.com/projects/2qPXNv"><img src="img/personal/viking-house.jpg" alt="Two stylised Viking houses on stilts by the sea" loading="lazy"><span><b>Viking House</b><i>Blender · Substance ↗</i></span></a>
   </div>
-  <h3 class="sub3">Weapons</h3>
+  <h3 class="sub3" id="weapons">Weapons</h3>
   <div class="works env wpn">
     <a class="work " href="https://pradeepsinghrathore.artstation.com/projects/rJw5dO"><img src="img/wpn/smg.jpg" alt="Sci-fi SMG with teal and orange panels" loading="lazy"><video class="wprev" src="vid/smg.mp4" muted loop playsinline preload="none" aria-hidden="true" onerror="this.remove()"></video><span><b>Sci-fi SMG</b><i>Modelling · texturing ↗</i></span></a>
     <a class="work " href="https://pradeepsinghrathore.artstation.com/projects/LeLzOK"><img src="img/wpn/m9-revolver.jpg?v=2" alt="M9 revolver with red-dot sight and flashlight" loading="lazy"><span><b>M9 Revolver</b><i>Marmoset ↗</i></span></a>
@@ -453,11 +453,11 @@ addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key===
     <a class="work " href="https://pradeepsinghrathore.artstation.com/projects/48r362"><img src="img/wpn/dan-wesson.jpg" alt="Dan Wesson revolver on a wooden stand with rounds" loading="lazy"><span><b>Dan Wesson</b><i>Hard-surface ↗</i></span></a>
     <a class="work " href="https://pradeepsinghrathore.artstation.com/"><img src="img/prod/knife.jpg" alt="Curved combat knife with a worn steel blade and wooden handle" loading="lazy"><span><b>Combat Knife</b><i>Hard-surface · texturing ↗</i></span></a>
   </div>
-  <h3 class="sub3">Vehicles</h3>
+  <h3 class="sub3" id="vehicles">Vehicles</h3>
   <div class="works tall">
     <a class="work " href="https://pradeepsinghrathore.artstation.com/projects/684xBn"><img src="img/wpn/t90-tank.jpg" alt="T-90 Bhishma tank in camouflage" loading="lazy"><span><b>T-90 Bhishma Tank</b><i>Substance · Marmoset ↗</i></span></a>
   </div>
-  <h3 class="sub3">Props</h3>
+  <h3 class="sub3" id="props">Props</h3>
   <div class="feat drumf">
     <button class="ph lbx-open" data-g="drum" data-i="0" aria-label="Open the drum renders"><img src="img/drum/d1.jpg" alt="Two wooden drums with leather heads and rope lacing, rendered in Marmoset Toolbag" loading="lazy"></button>
     <div class="tx">
@@ -796,9 +796,33 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--teal)}
 .rbimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.rbimg:hover img{transform:scale(1.04)}
 .rbimg figcaption,.cmp figcaption{display:grid;gap:4px;padding:12px 16px;font-weight:600;border-top:2px solid var(--p)}
 .rbside .pt,.rbgrid .pt{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;color:var(--p)}
-.gpgrid.one{grid-template-columns:minmax(0,1fr);max-width:1100px}
+.gpgrid.one{grid-template-columns:minmax(0,1fr)}
+.gpgrid.one .gpv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.gpgrid.one .gpv figcaption{border-top:0;border-left:2px solid var(--y);align-content:center;padding:24px 28px}
+@media(max-width:900px){.gpgrid.one .gpv{grid-template-columns:1fr}.gpgrid.one .gpv figcaption{border-left:0;border-top:2px solid var(--y)}}
 @media(max-width:1000px){.rbgrid{grid-template-columns:1fr}}
 @media(max-width:440px){nav .links2{gap:9px!important;overflow-x:auto;scrollbar-width:none}nav .links2 a{font-size:12.5px!important}}
+
+
+.rail{position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:4px;padding:10px 7px;background:#0d1015d9;border:1px solid #f5c51866;border-radius:10px;backdrop-filter:blur(6px);transition:opacity .3s}
+.rail.show{opacity:1;pointer-events:auto}
+.rail a{position:relative;display:grid;place-items:center;width:26px;height:26px;text-decoration:none}
+.rail i{width:12px;height:12px;border:1.5px solid var(--p);background:#ff5fa233;border-radius:2px;transition:all .2s}
+.rail a:hover i{background:var(--p)}
+.rail a.on i{width:15px;height:15px;background:var(--y);border-color:var(--y);box-shadow:0 0 12px #f5c518aa}
+.rail span{position:absolute;right:36px;top:50%;transform:translate(6px,-50%);white-space:nowrap;padding:6px 10px;border-radius:6px;background:#0d1015f2;border:1px solid #ffffff26;color:var(--ink);font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.rail span::before{content:"";position:absolute;right:-5px;top:50%;width:8px;height:8px;background:#0d1015f2;border-right:1px solid #ffffff26;border-top:1px solid #ffffff26;transform:translateY(-50%) rotate(45deg)}
+.rail span{opacity:1!important;transform:translate(0,-50%)!important;pointer-events:auto!important;cursor:pointer}.rail a:hover span{background:#1b2029}.rail a:hover span{border-color:var(--p);color:#fff}
+.rail a.on span{color:var(--y)}
+.rail a.m{margin-top:8px}.rail a.m:first-child{margin-top:0}
+.rail a.m i{width:14px;height:14px;border-color:var(--y);background:#f5c51822}
+.rail a.m span{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--y);font-weight:700}
+.rail a.sb{height:22px}.rail a.sb i{width:9px;height:9px}
+.rail a.sb span{font-size:12.5px;font-weight:600;color:#cfd6dd;padding:4px 9px}
+.rail a.gon i{background:var(--y);box-shadow:0 0 10px #f5c51888}
+
+#weapons,#vehicles{scroll-margin-top:80px}
+@media(max-width:899px),(hover:none) and (pointer:coarse){.rail{display:none}}
 
 /* ---- coordinated accents + hover brackets ---- */
 .hero .role,.ab .lbl,.uph,.ab h3,.myrole small,.tcard small,.upc small,.feat .new,.map .badge,.kicker{font-family:var(--mono)}
@@ -860,6 +884,14 @@ m.querySelector('.ythd').addEventListener('click',open);(m.querySelector('video'
 if(gh){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){embed(true);o.disconnect()}},{threshold:.4});o.observe(m)}});
 document.querySelectorAll('.cmpw input').forEach(r=>r.addEventListener('input',()=>r.parentNode.style.setProperty('--x',r.value+'%')));
 })();
+</script>
+<nav class="rail" aria-label="Jump to section"><a class="m" href="#supergaming" data-g="sg"><i></i><span>SuperGaming</span></a><a class="sb" href="#supergaming" data-s="supergaming" data-g="sg"><i></i><span>Unity</span></a><a class="sb" href="#roblox" data-s="roblox" data-g="sg"><i></i><span>Roblox</span></a><a class="m" href="#personal" data-g="pw"><i></i><span>Personal work</span></a><a class="sb" href="#games" data-s="games" data-g="pw"><i></i><span>My games</span></a><a class="sb" href="#envs" data-s="envs" data-g="pw"><i></i><span>Environments</span></a><a class="sb" href="#weapons" data-s="weapons" data-g="pw"><i></i><span>Weapons</span></a><a class="sb" href="#vehicles" data-s="vehicles" data-g="pw"><i></i><span>Vehicles</span></a><a class="sb" href="#props" data-s="props" data-g="pw"><i></i><span>Props</span></a><a class="m" href="#about" data-g="ab"><i></i><span>About me</span></a><a class="sb" href="#resume" data-s="resume" data-g="ab"><i></i><span>Resume</span></a><a class="m" href="#contact" data-g="ct"><i></i><span>Contact</span></a></nav>
+<script>
+(()=>{const subs=[...document.querySelectorAll('.rail a[data-s]')],mains=[...document.querySelectorAll('.rail a.m')];
+const order=[...subs,...mains.filter(m=>!document.querySelector('.rail a.sb[data-g="'+m.dataset.g+'"]'))].map(a=>({a,el:document.querySelector(a.getAttribute('href'))})).filter(o=>o.el);
+const upd=()=>{const y=innerHeight*.35;let cur=null,best=-1e9;order.forEach(o=>{const t=o.el.getBoundingClientRect().top;if(t<=y&&t>best){best=t;cur=o.a}});
+document.querySelectorAll('.rail a').forEach(a=>a.classList.remove('on','gon'));if(cur){cur.classList.add('on');const m=document.querySelector('.rail a.m[data-g="'+cur.dataset.g+'"]');if(m&&m!==cur)m.classList.add('gon')}};
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
 </script>
 </body>
 </html>
