@@ -329,6 +329,22 @@ a.map:hover{transform:translateY(-4px);border-color:#f5c51880;box-shadow:0 18px 
 .gs:hover{transform:translateY(-3px);border-color:#f5c51880}
 .gs img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:1099px){.gshots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#lastcoach .ph a{display:block;height:100%;cursor:zoom-in}
+.gshots.wide{grid-template-columns:repeat(6,minmax(0,1fr))}.gshots.wide .gs{aspect-ratio:16/9}
+@media(max-width:1099px){.gshots.wide{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.gshots.wide .gs{flex-basis:72%}}
+@media(min-width:900px) and (max-width:2060px) and (hover:hover){#games .tx,#aigen .tx,#aigen .gpv figcaption{padding-right:136px}}
+.gtabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.gtabs button{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 18px;border:1px solid #ffffff26;border-radius:8px;background:#141922;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:border-color .2s}
+.gtabs button:hover,.gtabs button.on{border-color:var(--y)}.gtabs button.on{color:var(--y)}
+.gtabs small{font-size:12px;font-weight:700;padding:1px 7px;border-radius:4px;background:var(--p);color:#111}
+.gtrack{display:flex;align-items:flex-start;gap:24px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:height .35s}
+.gtrack::-webkit-scrollbar{display:none}
+.gsl{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding-bottom:4px}
+.gsl .game{margin-top:18px}.gsl .ph{position:relative}@media(min-width:861px){.gsl .ph{height:100%}}
+.gar{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:52px;height:52px;border-radius:50%;border:1px solid #ffffff40;background:#0d1015cc;color:#fff;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px;transition:background .2s,color .2s}
+.gar.l{left:14px}.gar.r{right:14px}.gar:hover,.gar:focus-visible{background:var(--y);color:#111}
+@media(max-width:560px){.gar{width:44px;height:44px;font-size:26px}}
 @media(max-width:860px){.game{grid-template-columns:1fr}}
 @media(max-width:560px){.gshots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.gs{flex:0 0 42%;scroll-snap-align:start}}
 #glb{position:fixed;inset:0;z-index:90;background:#05070bf2;display:none;align-items:center;justify-content:center}
@@ -341,8 +357,30 @@ a.map:hover{transform:translateY(-4px);border-color:#f5c51880;box-shadow:0 18px 
 <section id="games"><div class="wrap">
   <h2>My Games</h2>
   <p class="sub" style="color:var(--dim);margin:0">Games I've designed and built myself, from art to gameplay.</p>
+  <div class="gtabs" role="group" aria-label="Choose a game"><button type="button" class="on" aria-pressed="true">Last Coach <small>WIP</small></button><button type="button" aria-pressed="false">Rescue Pawpets</button></div>
+  <div class="gtrack">
+  <div class="gsl">
+  <div class="game" id="lastcoach">
+    <div class="ph"><a class="lbx" data-g="lc" href="img/lastcoach/lc-1.jpg" data-i="0" data-cap="Last Coach · In development, screenshots from the first level in Unity."><img src="img/lastcoach/lc-1.jpg" alt="Monsters gather round a fire while the boy slips past" loading="lazy"></a><button class="gar l" type="button" aria-label="Previous game">‹</button><button class="gar r" type="button" aria-label="Next game">›</button></div>
+    <div class="tx">
+      <div class="ttl"><div><h3>Last Coach</h3><small>2.5D horror puzzle · work in progress</small></div></div>
+      <p>A boy wakes after a train crash, sees monsters all around him and sets off to find his parents. In the light the monsters freeze. In the dark they walk to the last place they saw him, so he has to use himself as bait.</p>
+      <ul><li>One light-and-dark rule drives both the horror and the puzzles</li><li>No dialogue and no combat, the story is shown</li><li>First level playable, now in its art pass</li></ul>
+      <div class="chips"><span>In development</span><span>Unity</span><span>Blender</span><span>Game design</span><span>Lighting</span></div>
+    </div>
+  </div>
+  <div class="gshots wide">
+      <a class="gs lbx" data-g="lc" href="img/lastcoach/lc-2.jpg" data-i="1"><img src="img/lastcoach/lc-2-s.jpg" alt="The boy wakes in the camp tent and meets the first monster" loading="lazy"></a>
+      <a class="gs lbx" data-g="lc" href="img/lastcoach/lc-3.jpg" data-i="2"><img src="img/lastcoach/lc-3-s.jpg" alt="Hiding at the edge of a tent as monsters work outside" loading="lazy"></a>
+      <a class="gs lbx" data-g="lc" href="img/lastcoach/lc-4.jpg" data-i="3"><img src="img/lastcoach/lc-4-s.jpg" alt="Crossing the frozen lake with lamps in the fog" loading="lazy"></a>
+      <a class="gs lbx" data-g="lc" href="img/lastcoach/lc-5.jpg" data-i="4"><img src="img/lastcoach/lc-5-s.jpg" alt="Moving between crates in the dark forest" loading="lazy"></a>
+      <a class="gs lbx" data-g="lc" href="img/lastcoach/lc-6.jpg" data-i="5"><img src="img/lastcoach/lc-6-s.jpg" alt="The hut in the woods" loading="lazy"></a>
+      <a class="gs lbx" data-g="lc" href="img/lastcoach/lc-7.jpg" data-i="6"><img src="img/lastcoach/lc-7-s.jpg" alt="The searchlight tower over the wreckage" loading="lazy"></a>
+  </div>
+  </div>
+  <div class="gsl">
   <div class="game">
-    <div class="ph"><img src="img/games/rp-cover.jpg" alt="Rescue Pawpets key art: a caged pet on a colourful cube board in a toy town" loading="lazy"></div>
+    <div class="ph"><img src="img/games/rp-cover.jpg" alt="Rescue Pawpets key art: a caged pet on a colourful cube board in a toy town" loading="lazy"><button class="gar l" type="button" aria-label="Previous game">‹</button><button class="gar r" type="button" aria-label="Next game">›</button></div>
     <div class="tx">
       <div class="ttl"><img src="img/games/rp-icon.jpg" alt="Rescue Pawpets app icon"><div><h3>Rescue Pawpets</h3><small>Hyper-casual puzzle · mobile and web</small></div></div>
       <p>A cosy colour-matching puzzle. Poachers have caged the pets: tap cannons to fire cubes of their own colour, clear the board and set each animal free.</p>
@@ -360,7 +398,19 @@ a.map:hover{transform:translateY(-4px);border-color:#f5c51880;box-shadow:0 18px 
       <a class="gs lbx" data-g="rp" href="img/games/rp-7.jpg" data-i="6"><img src="img/games/rp-7-s.jpg" alt="Level 12: clear the board to free the pet" loading="lazy"></a>
       <a class="gs lbx" data-g="rp" href="img/games/rp-8.jpg" data-i="7"><img src="img/games/rp-8-s.jpg" alt="How to play in three steps" loading="lazy"></a>
   </div>
+  </div>
+  </div>
 </div></section>
+<script>
+(()=>{const T=document.querySelector('.gtrack'),S=[...T.children],B=[...document.querySelectorAll('.gtabs button')];let k=0;
+const fit=()=>{T.style.height=S[k].offsetHeight+'px'};
+const set=i=>{k=i;S.forEach((s,j)=>s.inert=j!==i);B.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)});fit()};
+const go=i=>{i=(i+S.length)%S.length;set(i);T.scrollTo({left:S[i].offsetLeft-S[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+B.forEach((b,i)=>b.onclick=()=>go(i));
+S.forEach((s,i)=>{s.querySelector('.gar.l').onclick=()=>go(i-1);s.querySelector('.gar.r').onclick=()=>go(i+1)});
+let t;T.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(T.scrollLeft/T.clientWidth);if(i!==k)set(i)},120)},{passive:true});
+new ResizeObserver(()=>{fit();T.scrollLeft=S[k].offsetLeft-S[0].offsetLeft}).observe(T.parentNode);set(0)})();
+</script>
 <div id="glb" role="dialog" aria-label="Screenshot viewer"><img alt=""><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button><button class="x" aria-label="Close">×</button><p class="cap"></p></div>
 <script>
 (()=>{const L=document.getElementById('glb'),I=L.querySelector('img'),C=L.querySelector('.cap');let A=[],k=0;
