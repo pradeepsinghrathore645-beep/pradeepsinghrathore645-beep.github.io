@@ -341,11 +341,13 @@ nav .links2 a.ai{color:var(--p);font-weight:600}
 .gtabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .gtabs button{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 18px;border:1px solid #ffffff26;border-radius:8px;background:#141922;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:border-color .2s}
 .gtabs button:hover,.gtabs button.on{border-color:var(--y)}.gtabs button.on{color:var(--y)}
-.gtabs small{font-size:12px;font-weight:700;padding:1px 7px;border-radius:4px;background:var(--p);color:#111}
+.gtabs small,.lch small{font-size:12px;font-weight:700;padding:1px 7px;border-radius:4px;background:var(--p);color:#111}
 .gtrack{display:flex;align-items:flex-start;gap:24px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:height .35s}
 .gtrack::-webkit-scrollbar{display:none}
 .gsl{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding-bottom:4px}
-.gsl .game{margin-top:18px}.gsl .ph{position:relative;width:100%}.gsl .ph>img{object-position:left}@media(min-width:861px){.gsl .ph{height:100%}}
+.gsl .game{margin-top:18px}.gsl .ph{position:relative;width:100%}.gsl .game .ph>img{object-position:left}
+.lch{font:600 22px/1.1 "Chakra Petch",Barlow,sans-serif;margin:32px 0 0;display:flex;gap:10px;align-items:center}.lcn{margin:8px 0 0;color:var(--dim)}
+@media(min-width:861px){#aigen .drumf .ph{height:100%;width:100%}}@media(min-width:901px){#aigen .gpm{height:100%;width:100%;background:#12161e}#aigen .gpm video{object-fit:contain}}@media(min-width:861px){.gsl .ph{height:100%}}
 .gar{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:52px;height:52px;border-radius:50%;border:1px solid #ffffff40;background:#0d1015cc;color:#fff;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px;transition:background .2s,color .2s}
 .gar.l{left:14px}.gar.r{right:14px}.gar:hover,.gar:focus-visible{background:var(--y);color:#111}
 @media(max-width:560px){.gar{width:44px;height:44px;font-size:26px}}
@@ -366,14 +368,16 @@ nav .links2 a.ai{color:var(--p);font-weight:600}
   <div class="gtrack">
   <div class="gsl">
   <div class="game" id="lastcoach">
-    <div class="ph"><a class="lbx" data-g="lc" href="img/lastcoach/lc-1.jpg" data-i="0" data-cap="Last Coach · In development, screenshots from the first level in Unity."><img src="img/lastcoach/lc-1.jpg" alt="Monsters gather round a fire while the boy slips past" loading="lazy"></a><button class="gar l" type="button" aria-label="Previous game">‹</button><button class="gar r" type="button" aria-label="Next game">›</button></div>
+    <div class="ph"><a class="lbx" data-g="lc" href="img/lastcoach/lc-1.jpg" data-i="0" data-cap="Last Coach · In development, first level in Unity, mostly blockout."><img src="img/lastcoach/lc-1.jpg" alt="Monsters gather round a fire while the boy slips past" loading="lazy"></a><button class="gar l" type="button" aria-label="Previous game">‹</button><button class="gar r" type="button" aria-label="Next game">›</button></div>
     <div class="tx">
       <div class="ttl"><div><h3>Last Coach</h3><small>2.5D horror puzzle · work in progress</small></div></div>
       <p>A boy wakes after a train crash, sees monsters all around him and sets off to find his parents. In the light the monsters freeze. In the dark they walk to the last place they saw him, so he has to use himself as bait.</p>
-      <ul><li>One light-and-dark rule drives both the horror and the puzzles</li><li>No dialogue and no combat, the story is shown</li><li>First level playable, now in its art pass</li></ul>
+      <ul><li>One light-and-dark rule drives both the horror and the puzzles</li><li>No dialogue and no combat, the story is shown</li><li>First level playable as a blockout, art pass started</li></ul>
       <div class="chips"><span>In development</span><span>Unity</span><span>Blender</span><span>Game design</span><span>Lighting</span></div>
     </div>
   </div>
+  <h4 class="lch" id="lcenv">Environment <small>Blockout</small></h4>
+  <p class="lcn">Most of the environment is still a blockout. Finished assets will replace it as I make them.</p>
   <div class="gshots wide">
       <a class="gs lbx" data-g="lc" href="img/lastcoach/lc-2.jpg" data-i="1"><img src="img/lastcoach/lc-2-s.jpg" alt="The boy wakes in the camp tent and meets the first monster" loading="lazy"></a>
       <a class="gs lbx" data-g="lc" href="img/lastcoach/lc-3.jpg" data-i="2"><img src="img/lastcoach/lc-3-s.jpg" alt="Hiding at the edge of a tent as monsters work outside" loading="lazy"></a>
@@ -381,6 +385,24 @@ nav .links2 a.ai{color:var(--p);font-weight:600}
       <a class="gs lbx" data-g="lc" href="img/lastcoach/lc-5.jpg" data-i="4"><img src="img/lastcoach/lc-5-s.jpg" alt="Moving between crates in the dark forest" loading="lazy"></a>
       <a class="gs lbx" data-g="lc" href="img/lastcoach/lc-6.jpg" data-i="5"><img src="img/lastcoach/lc-6-s.jpg" alt="The hut in the woods" loading="lazy"></a>
       <a class="gs lbx" data-g="lc" href="img/lastcoach/lc-7.jpg" data-i="6"><img src="img/lastcoach/lc-7-s.jpg" alt="The searchlight tower over the wreckage" loading="lazy"></a>
+  </div>
+  <h4 class="lch" id="characters">Character</h4>
+  <div class="feat drumf">
+    <button class="ph lbx-open" data-g="boy" data-i="0" aria-label="Open the character renders"><img src="img/boy/b1.jpg" alt="Stylized boy with messy black hair, a bandaged forehead, a red scarf and a torn grey coat" loading="lazy"></button>
+    <div class="tx">
+      <span class="new">Game character</span>
+      <h3>The boy from Last Coach</h3>
+      <p>The hero of Last Coach, a 2.5D horror puzzle game I am making in Unity. The rig moves his torn coat and long scarf along with him.</p>
+      <div class="chips"><span>23,100 triangles</span><span>68 bones</span><span>2K textures</span><span>Blender</span><span>Unity</span></div>
+      <div class="dthumbs"><button class="lbx-open" data-g="boy" data-i="1" aria-label="Open: Close-up of his face, bandage and red scarf"><img src="img/boy/b2-s.jpg" alt="" loading="lazy"></button><button class="lbx-open" data-g="boy" data-i="2" aria-label="Open: Back view with the torn coat and long scarf"><img src="img/boy/b3-s.jpg" alt="" loading="lazy"></button><button class="lbx-open" data-g="boy" data-i="4" aria-label="Open: Model, wireframe and final textures side by side"><img src="img/boy/b5-s.jpg" alt="" loading="lazy"></button><button class="lbx-open" data-g="boy" data-i="5" aria-label="Open: In the game: the boy in front of a lantern-headed creature in a snowy camp"><img src="img/boy/b6-s.jpg" alt="" loading="lazy"></button></div>
+      <span class="go">Click any image for all 6</span>
+    </div>
+  </div><a class="lbx" data-g="boy" href="img/boy/b1.jpg" hidden aria-label="The boy from Last Coach, standing with his hands together" data-cap="Boy from Last Coach · Game character, 23,100 triangles, 2K textures, 68-bone rig. Blender and Unity."></a><a class="lbx" data-g="boy" href="img/boy/b2.jpg" hidden aria-label="Close-up of his face, bandage and red scarf"></a><a class="lbx" data-g="boy" href="img/boy/b3.jpg" hidden aria-label="Back view with the torn coat and long scarf"></a><a class="lbx" data-g="boy" href="img/boy/b4.jpg" hidden aria-label="Concept sheet: front, side, back and without the coat"></a><a class="lbx" data-g="boy" href="img/boy/b5.jpg" hidden aria-label="Model, wireframe and final textures side by side"></a><a class="lbx" data-g="boy" href="img/boy/b6.jpg" hidden aria-label="In the game: the boy in front of a lantern-headed creature in a snowy camp"></a>
+  <div class="gpgrid one" id="boyfilm">
+    <figure class="gpv">
+      <div class="gpm"><video src="vid/boy-making.mp4" poster="vid/boy-making.jpg" muted loop playsinline preload="metadata" title="How the boy was made, from concept to game"></video></div>
+      <figcaption><span class="pt">Making of</span><b>From concept to game</b><span>Concept, model, wireframe, textures, rig, animation and the first look in Unity. The concept and base meshes were made with AI tools, then reduced, baked, rigged and animated in Blender, with the coat sculpted by hand.</span><i>Blender · Unity · 0:23</i></figcaption>
+    </figure>
   </div>
   </div>
   <div class="gsl">
@@ -405,24 +427,6 @@ nav .links2 a.ai{color:var(--p);font-weight:600}
   </div>
   </div>
   </div>
-  <h3 class="sub3" id="characters">Game character</h3>
-  <div class="feat drumf">
-    <button class="ph lbx-open" data-g="boy" data-i="0" aria-label="Open the character renders"><img src="img/boy/b1.jpg" alt="Stylized boy with messy black hair, a bandaged forehead, a red scarf and a torn grey coat" loading="lazy"></button>
-    <div class="tx">
-      <span class="new">Game character</span>
-      <h3>The boy from Last Coach</h3>
-      <p>The hero of Last Coach, a 2.5D horror puzzle game I am making in Unity. The rig moves his torn coat and long scarf along with him.</p>
-      <div class="chips"><span>23,100 triangles</span><span>68 bones</span><span>2K textures</span><span>Blender</span><span>Unity</span></div>
-      <div class="dthumbs"><button class="lbx-open" data-g="boy" data-i="1" aria-label="Open: Close-up of his face, bandage and red scarf"><img src="img/boy/b2-s.jpg" alt="" loading="lazy"></button><button class="lbx-open" data-g="boy" data-i="2" aria-label="Open: Back view with the torn coat and long scarf"><img src="img/boy/b3-s.jpg" alt="" loading="lazy"></button><button class="lbx-open" data-g="boy" data-i="4" aria-label="Open: Model, wireframe and final textures side by side"><img src="img/boy/b5-s.jpg" alt="" loading="lazy"></button><button class="lbx-open" data-g="boy" data-i="5" aria-label="Open: In the game: the boy in front of a lantern-headed creature in a snowy camp"><img src="img/boy/b6-s.jpg" alt="" loading="lazy"></button></div>
-      <span class="go">Click any image for all 6</span>
-    </div>
-  </div><a class="lbx" data-g="boy" href="img/boy/b1.jpg" hidden aria-label="The boy from Last Coach, standing with his hands together" data-cap="Boy from Last Coach · Game character, 23,100 triangles, 2K textures, 68-bone rig. Blender and Unity."></a><a class="lbx" data-g="boy" href="img/boy/b2.jpg" hidden aria-label="Close-up of his face, bandage and red scarf"></a><a class="lbx" data-g="boy" href="img/boy/b3.jpg" hidden aria-label="Back view with the torn coat and long scarf"></a><a class="lbx" data-g="boy" href="img/boy/b4.jpg" hidden aria-label="Concept sheet: front, side, back and without the coat"></a><a class="lbx" data-g="boy" href="img/boy/b5.jpg" hidden aria-label="Model, wireframe and final textures side by side"></a><a class="lbx" data-g="boy" href="img/boy/b6.jpg" hidden aria-label="In the game: the boy in front of a lantern-headed creature in a snowy camp"></a>
-  <div class="gpgrid one" id="boyfilm">
-    <figure class="gpv">
-      <div class="gpm"><video src="vid/boy-making.mp4" poster="vid/boy-making.jpg" muted loop playsinline preload="metadata" title="How the boy was made, from concept to game"></video></div>
-      <figcaption><span class="pt">Making of</span><b>From concept to game</b><span>Concept, model, wireframe, textures, rig, animation and the first look in Unity. The concept and base meshes were made with AI tools, then reduced, baked, rigged and animated in Blender, with the coat sculpted by hand.</span><i>Blender · Unity · 0:23</i></figcaption>
-    </figure>
-  </div>
 </div></section>
 <script>
 (()=>{const T=document.querySelector('.gtrack'),S=[...T.children],B=[...document.querySelectorAll('.gtabs button')];let k=0;
@@ -432,7 +436,7 @@ const go=i=>{i=(i+S.length)%S.length;set(i);T.scrollTo({left:S[i].offsetLeft-S[0
 B.forEach((b,i)=>b.onclick=()=>go(i));
 S.forEach((s,i)=>{s.querySelector('.gar.l').onclick=()=>go(i-1);s.querySelector('.gar.r').onclick=()=>go(i+1)});
 let t;T.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(T.scrollLeft/T.clientWidth);if(i!==k)set(i)},120)},{passive:true});
-new ResizeObserver(()=>{fit();T.scrollLeft=S[k].offsetLeft-S[0].offsetLeft}).observe(T.parentNode);set(0)})();
+const R=new ResizeObserver(()=>{fit();T.scrollLeft=S[k].offsetLeft-S[0].offsetLeft});S.forEach(s=>R.observe(s));set(0)})();
 </script>
 <div id="glb" role="dialog" aria-label="Screenshot viewer"><img alt=""><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button><button class="x" aria-label="Close">×</button><p class="cap"></p></div>
 <script>
