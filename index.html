@@ -78,7 +78,7 @@ nav .links2{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
 @media(max-width:640px){nav b{display:none}nav .wrap{justify-content:center}nav .links2{gap:14px}nav a{font-size:13.5px;white-space:nowrap}}
 @media(max-width:420px){nav .links2{gap:11px}nav a{font-size:13px}}
 </style>
-<nav><div class="wrap"><b>Pradeep Singh</b><div class="links2"><a href="#supergaming">SuperGaming</a><a href="#roblox">Roblox</a><a href="#games">My Games</a><a href="#personal">Personal</a><a href="#about">About</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b>Pradeep Singh</b><div class="links2"><a href="#supergaming">SuperGaming</a><a href="#roblox">Roblox</a><a class="ai" href="#aigen">AI Content</a><a href="#personal">Personal</a><a href="#about">About</a><a href="#contact">Contact</a></div></div></nav>
 
 <style>
 .hero{position:relative;min-height:min(62vh,620px);display:grid;align-items:end;background:#1a1410 url(img/fallen-09.jpg) center/cover}
@@ -109,7 +109,7 @@ nav .links2{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
     <h1>Pradeep Singh</h1>
     <p>Game-ready buildings, props and materials for large real-time maps, from modeling and baking to engine integration, LODs and lightmaps.</p>
     <p class="disc">Environment Art · Hard-Surface · Props · Materials · Lightmaps &amp; Optimization</p>
-    <div class="cta"><a class="btn" href="#supergaming">View SuperGaming work</a><a class="btn ghost gh-only" href="Pradeep_Singh_Resume.pdf" download>Download resume (PDF)</a><a class="btn ghost" href="#aigen">AI-generated content</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+    <div class="cta"><a class="btn" href="#supergaming">View SuperGaming work</a><a class="btn ghost gh-only" href="Pradeep_Singh_Resume.pdf" download>Download resume (PDF)</a><a class="btn ai" href="#aigen">AI-generated content</a><a class="btn ghost" href="#contact">Get in touch</a></div>
     <div class="stats">
       <div><b>5 years</b><span>in game art</span></div>
       <div><b>5 maps</b><span>for mobile PvP at SuperGaming</span></div>
@@ -309,8 +309,12 @@ a.map:hover{transform:translateY(-4px);border-color:#f5c51880;box-shadow:0 18px 
   <div class="rbdesc"><span class="pt pk">R02 · MENA Domination · Unity → Roblox</span><b>The whole MENA domination map, moved to Roblox</b><span>I ported the entire Prime Rush MENA domination map from Unity to Roblox Studio, carrying across every building, prop and material to keep the look of the original. I also built a custom AI-assisted tool that automates the Unity-to-Roblox transfer, cutting a full scene move down to one or two clicks for faster integration.</span><i>Roblox Studio · Unity → Roblox tool · Walkthrough + YouTube</i></div>
 </div></section>
 <style>
-#games{padding-block:0 clamp(32px,5vw,72px)}
-#games h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+#aigen{padding-block:clamp(40px,6vw,80px);margin-bottom:clamp(40px,6vw,80px);border-block:1px solid #ff5fa255;background:linear-gradient(180deg,#ff5fa21f,transparent 460px),#10131b}
+#aigen h2{font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.02em;margin-bottom:10px}
+#aigen .drumf{margin:18px 0 16px}#aigen .gpgrid.one{margin:0}#aigen>.wrap>.sub3{margin-top:30px}
+.btn.ai{background:var(--p);color:#111}
+nav .links2 a.ai{color:var(--p);font-weight:600}
+.rail a.ai i{border-color:var(--p);background:var(--p)}.rail a.ai span{color:var(--p)}
 .game{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-top:26px;border-radius:10px;overflow:hidden;background:var(--band);border:1px solid #ffffff12}
 .game .ph{aspect-ratio:16/9;background:#1b2029}
 .game .ph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -333,7 +337,7 @@ a.map:hover{transform:translateY(-4px);border-color:#f5c51880;box-shadow:0 18px 
 .gshots.wide{grid-template-columns:repeat(6,minmax(0,1fr))}.gshots.wide .gs{aspect-ratio:16/9}
 @media(max-width:1099px){.gshots.wide{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.gshots.wide .gs{flex-basis:72%}}
-@media(min-width:900px) and (max-width:2060px) and (hover:hover){#games .tx,#aigen .tx,#aigen .gpv figcaption{padding-right:136px}}
+@media(min-width:900px) and (max-width:2060px) and (hover:hover){#aigen .tx,#aigen .gpv figcaption{padding-right:136px}}
 .gtabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .gtabs button{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 18px;border:1px solid #ffffff26;border-radius:8px;background:#141922;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:border-color .2s}
 .gtabs button:hover,.gtabs button.on{border-color:var(--y)}.gtabs button.on{color:var(--y)}
@@ -341,7 +345,7 @@ a.map:hover{transform:translateY(-4px);border-color:#f5c51880;box-shadow:0 18px 
 .gtrack{display:flex;align-items:flex-start;gap:24px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:height .35s}
 .gtrack::-webkit-scrollbar{display:none}
 .gsl{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding-bottom:4px}
-.gsl .game{margin-top:18px}.gsl .ph{position:relative}@media(min-width:861px){.gsl .ph{height:100%}}
+.gsl .game{margin-top:18px}.gsl .ph{position:relative;width:100%}.gsl .ph>img{object-position:left}@media(min-width:861px){.gsl .ph{height:100%}}
 .gar{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:52px;height:52px;border-radius:50%;border:1px solid #ffffff40;background:#0d1015cc;color:#fff;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px;transition:background .2s,color .2s}
 .gar.l{left:14px}.gar.r{right:14px}.gar:hover,.gar:focus-visible{background:var(--y);color:#111}
 @media(max-width:560px){.gar{width:44px;height:44px;font-size:26px}}
@@ -354,9 +358,10 @@ a.map:hover{transform:translateY(-4px);border-color:#f5c51880;box-shadow:0 18px 
 #glb .cap{position:absolute;left:50%;bottom:14px;translate:-50% 0;margin:0;max-width:min(900px,86vw);text-align:center;color:#e6ebf0;font-size:15px;background:#0b0e13d9;padding:8px 16px;border-radius:10px}#glb .cap:empty{display:none}
 #glb .x{top:18px;right:18px} #glb .pv{left:18px;top:50%;translate:0 -50%} #glb .nx{right:18px;top:50%;translate:0 -50%}
 </style>
-<section id="games"><div class="wrap">
-  <h2>My Games</h2>
-  <p class="sub" style="color:var(--dim);margin:0">Games I've designed and built myself, from art to gameplay.</p>
+<section id="aigen"><div class="wrap">
+  <h2>AI-generated content</h2>
+  <p class="sub" style="color:var(--dim);margin:0">Games and a game character I made with the help of AI tools.</p>
+  <h3 class="sub3" id="games">My Games</h3>
   <div class="gtabs" role="group" aria-label="Choose a game"><button type="button" class="on" aria-pressed="true">Last Coach <small>WIP</small></button><button type="button" aria-pressed="false">Rescue Pawpets</button></div>
   <div class="gtrack">
   <div class="gsl">
@@ -399,6 +404,24 @@ a.map:hover{transform:translateY(-4px);border-color:#f5c51880;box-shadow:0 18px 
       <a class="gs lbx" data-g="rp" href="img/games/rp-8.jpg" data-i="7"><img src="img/games/rp-8-s.jpg" alt="How to play in three steps" loading="lazy"></a>
   </div>
   </div>
+  </div>
+  <h3 class="sub3" id="characters">Game character</h3>
+  <div class="feat drumf">
+    <button class="ph lbx-open" data-g="boy" data-i="0" aria-label="Open the character renders"><img src="img/boy/b1.jpg" alt="Stylized boy with messy black hair, a bandaged forehead, a red scarf and a torn grey coat" loading="lazy"></button>
+    <div class="tx">
+      <span class="new">Game character</span>
+      <h3>The boy from Last Coach</h3>
+      <p>The hero of Last Coach, a 2.5D horror puzzle game I am making in Unity. The rig moves his torn coat and long scarf along with him.</p>
+      <div class="chips"><span>23,100 triangles</span><span>68 bones</span><span>2K textures</span><span>Blender</span><span>Unity</span></div>
+      <div class="dthumbs"><button class="lbx-open" data-g="boy" data-i="1" aria-label="Open: Close-up of his face, bandage and red scarf"><img src="img/boy/b2-s.jpg" alt="" loading="lazy"></button><button class="lbx-open" data-g="boy" data-i="2" aria-label="Open: Back view with the torn coat and long scarf"><img src="img/boy/b3-s.jpg" alt="" loading="lazy"></button><button class="lbx-open" data-g="boy" data-i="4" aria-label="Open: Model, wireframe and final textures side by side"><img src="img/boy/b5-s.jpg" alt="" loading="lazy"></button><button class="lbx-open" data-g="boy" data-i="5" aria-label="Open: In the game: the boy in front of a lantern-headed creature in a snowy camp"><img src="img/boy/b6-s.jpg" alt="" loading="lazy"></button></div>
+      <span class="go">Click any image for all 6</span>
+    </div>
+  </div><a class="lbx" data-g="boy" href="img/boy/b1.jpg" hidden aria-label="The boy from Last Coach, standing with his hands together" data-cap="Boy from Last Coach · Game character, 23,100 triangles, 2K textures, 68-bone rig. Blender and Unity."></a><a class="lbx" data-g="boy" href="img/boy/b2.jpg" hidden aria-label="Close-up of his face, bandage and red scarf"></a><a class="lbx" data-g="boy" href="img/boy/b3.jpg" hidden aria-label="Back view with the torn coat and long scarf"></a><a class="lbx" data-g="boy" href="img/boy/b4.jpg" hidden aria-label="Concept sheet: front, side, back and without the coat"></a><a class="lbx" data-g="boy" href="img/boy/b5.jpg" hidden aria-label="Model, wireframe and final textures side by side"></a><a class="lbx" data-g="boy" href="img/boy/b6.jpg" hidden aria-label="In the game: the boy in front of a lantern-headed creature in a snowy camp"></a>
+  <div class="gpgrid one" id="boyfilm">
+    <figure class="gpv">
+      <div class="gpm"><video src="vid/boy-making.mp4" poster="vid/boy-making.jpg" muted loop playsinline preload="metadata" title="How the boy was made, from concept to game"></video></div>
+      <figcaption><span class="pt">Making of</span><b>From concept to game</b><span>Concept, model, wireframe, textures, rig, animation and the first look in Unity. The concept and base meshes were made with AI tools, then reduced, baked, rigged and animated in Blender, with the coat sculpted by hand.</span><i>Blender · Unity · 0:23</i></figcaption>
+    </figure>
   </div>
 </div></section>
 <script>
@@ -542,33 +565,6 @@ addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key===
   <div class="links">
     <a href="https://pradeepsinghrathore.artstation.com/"><h3>ArtStation</h3><p>The full set of personal environment, prop and weapon projects.</p><span class="go">pradeepsinghrathore.artstation.com ↗</span></a>
     <a href="https://www.linkedin.com/in/pradeep-singh-5b578916b"><h3>LinkedIn</h3><p>Career history, studio work and updates.</p><span class="go">linkedin.com/in/pradeep-singh-5b578916b ↗</span></a>
-  </div>
-</div></section>
-
-<style>
-#aigen{padding-block:0 clamp(32px,5vw,72px);scroll-margin-top:72px}
-#aigen h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
-#aigen .drumf{margin:26px 0 16px}#aigen .gpgrid.one{margin:0}
-</style>
-<section id="aigen"><div class="wrap">
-  <h2>AI-generated content</h2>
-  <p class="sub" style="color:var(--dim);margin:0">Work that starts with AI tools and is finished by hand for a game.</p>
-  <div class="feat drumf">
-    <button class="ph lbx-open" data-g="boy" data-i="0" aria-label="Open the character renders"><img src="img/boy/b1.jpg" alt="Stylized boy with messy black hair, a bandaged forehead, a red scarf and a torn grey coat" loading="lazy"></button>
-    <div class="tx">
-      <span class="new">Game character</span>
-      <h3>The boy from Last Coach</h3>
-      <p>The hero of Last Coach, a 2.5D horror puzzle game I am making in Unity. The rig moves his torn coat and long scarf along with him.</p>
-      <div class="chips"><span>23,100 triangles</span><span>68 bones</span><span>2K textures</span><span>Blender</span><span>Unity</span></div>
-      <div class="dthumbs"><button class="lbx-open" data-g="boy" data-i="1" aria-label="Open: Close-up of his face, bandage and red scarf"><img src="img/boy/b2-s.jpg" alt="" loading="lazy"></button><button class="lbx-open" data-g="boy" data-i="2" aria-label="Open: Back view with the torn coat and long scarf"><img src="img/boy/b3-s.jpg" alt="" loading="lazy"></button><button class="lbx-open" data-g="boy" data-i="4" aria-label="Open: Model, wireframe and final textures side by side"><img src="img/boy/b5-s.jpg" alt="" loading="lazy"></button><button class="lbx-open" data-g="boy" data-i="5" aria-label="Open: In the game: the boy in front of a lantern-headed creature in a snowy camp"><img src="img/boy/b6-s.jpg" alt="" loading="lazy"></button></div>
-      <span class="go">Click any image for all 6</span>
-    </div>
-  </div><a class="lbx" data-g="boy" href="img/boy/b1.jpg" hidden aria-label="The boy from Last Coach, standing with his hands together" data-cap="Boy from Last Coach · Game character, 23,100 triangles, 2K textures, 68-bone rig. Blender and Unity."></a><a class="lbx" data-g="boy" href="img/boy/b2.jpg" hidden aria-label="Close-up of his face, bandage and red scarf"></a><a class="lbx" data-g="boy" href="img/boy/b3.jpg" hidden aria-label="Back view with the torn coat and long scarf"></a><a class="lbx" data-g="boy" href="img/boy/b4.jpg" hidden aria-label="Concept sheet: front, side, back and without the coat"></a><a class="lbx" data-g="boy" href="img/boy/b5.jpg" hidden aria-label="Model, wireframe and final textures side by side"></a><a class="lbx" data-g="boy" href="img/boy/b6.jpg" hidden aria-label="In the game: the boy in front of a lantern-headed creature in a snowy camp"></a>
-  <div class="gpgrid one" id="boyfilm">
-    <figure class="gpv">
-      <div class="gpm"><video src="vid/boy-making.mp4" poster="vid/boy-making.jpg" muted loop playsinline preload="metadata" title="How the boy was made, from concept to game"></video></div>
-      <figcaption><span class="pt">Making of</span><b>From concept to game</b><span>Concept, model, wireframe, textures, rig, animation and the first look in Unity. The concept and base meshes were made with AI tools, then reduced, baked, rigged and animated in Blender, with the coat sculpted by hand.</span><i>Blender · Unity · 0:23</i></figcaption>
-    </figure>
   </div>
 </div></section>
 
@@ -899,7 +895,7 @@ footer a{color:var(--ink);text-decoration:none}footer a:hover{color:var(--teal)}
 .rail a.sb span{font-size:12.5px;font-weight:600;color:#cfd6dd;padding:4px 9px}
 .rail a.gon i{background:var(--y);box-shadow:0 0 10px #f5c51888}
 
-#weapons,#vehicles,#envs,#props,#highlights{scroll-margin-top:80px}
+#games,#characters,#weapons,#vehicles,#envs,#props,#highlights{scroll-margin-top:80px}
 @media(max-width:899px),(hover:none) and (pointer:coarse){.rail{display:none}}
 
 /* ---- coordinated accents + hover brackets ---- */
@@ -963,7 +959,7 @@ if(gh){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){embed(true
 document.querySelectorAll('.cmpw input').forEach(r=>r.addEventListener('input',()=>r.parentNode.style.setProperty('--x',r.value+'%')));
 })();
 </script>
-<nav class="rail" aria-label="Jump to section"><a class="m" href="#supergaming" data-g="sg"><i></i><span>SuperGaming</span></a><a class="sb" href="#highlights" data-s="highlights" data-g="sg"><i></i><span>Unity</span></a><a class="sb" href="#roblox" data-s="roblox" data-g="sg"><i></i><span>Roblox</span></a><a class="m" href="#personal" data-g="pw"><i></i><span>Personal work</span></a><a class="sb" href="#games" data-s="games" data-g="pw"><i></i><span>My games</span></a><a class="sb" href="#envs" data-s="envs" data-g="pw"><i></i><span>Environments</span></a><a class="sb" href="#weapons" data-s="weapons" data-g="pw"><i></i><span>Weapons</span></a><a class="sb" href="#vehicles" data-s="vehicles" data-g="pw"><i></i><span>Vehicles</span></a><a class="sb" href="#props" data-s="props" data-g="pw"><i></i><span>Props</span></a><a class="sb" href="#aigen" data-s="aigen" data-g="pw"><i></i><span>AI content</span></a><a class="m" href="#about" data-g="ab"><i></i><span>About me</span></a><a class="sb" href="#resume" data-s="resume" data-g="ab"><i></i><span>Resume</span></a><a class="m" href="#contact" data-g="ct"><i></i><span>Contact</span></a></nav>
+<nav class="rail" aria-label="Jump to section"><a class="m" href="#supergaming" data-g="sg"><i></i><span>SuperGaming</span></a><a class="sb" href="#highlights" data-s="highlights" data-g="sg"><i></i><span>Unity</span></a><a class="sb" href="#roblox" data-s="roblox" data-g="sg"><i></i><span>Roblox</span></a><a class="m ai" href="#aigen" data-g="ai"><i></i><span>AI-generated</span></a><a class="sb" href="#games" data-s="games" data-g="ai"><i></i><span>My games</span></a><a class="sb" href="#characters" data-s="characters" data-g="ai"><i></i><span>Character</span></a><a class="m" href="#personal" data-g="pw"><i></i><span>Personal work</span></a><a class="sb" href="#envs" data-s="envs" data-g="pw"><i></i><span>Environments</span></a><a class="sb" href="#weapons" data-s="weapons" data-g="pw"><i></i><span>Weapons</span></a><a class="sb" href="#vehicles" data-s="vehicles" data-g="pw"><i></i><span>Vehicles</span></a><a class="sb" href="#props" data-s="props" data-g="pw"><i></i><span>Props</span></a><a class="m" href="#about" data-g="ab"><i></i><span>About me</span></a><a class="sb" href="#resume" data-s="resume" data-g="ab"><i></i><span>Resume</span></a><a class="m" href="#contact" data-g="ct"><i></i><span>Contact</span></a></nav>
 <script>
 (()=>{const subs=[...document.querySelectorAll('.rail a[data-s]')],mains=[...document.querySelectorAll('.rail a.m')];
 const order=[...subs,...mains.filter(m=>!document.querySelector('.rail a.sb[data-g="'+m.dataset.g+'"]'))].map(a=>({a,el:document.querySelector(a.getAttribute('href'))})).filter(o=>o.el);
